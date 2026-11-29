@@ -1,0 +1,12 @@
+{
+  "release": "hangzhou-scorecard-20261129-v1",
+  "snapshot": "2026-11-29",
+  "versions": 11,
+  "dimensions": 8,
+  "checks": 352,
+  "adjacent_comparison_videos": 9,
+  "final_capability_score": 87.5,
+  "observed_prediction_accuracy": "not_assessed",
+  "media": "Existing published original clips, loaded on demand",
+  "new_solver_steps": 0
+}
