@@ -1,5 +1,5 @@
 {
-  "release": "hangzhou-scorecard-20261130-bilingual-v2",
+  "release": "hangzhou-scorecard-20261130-score-slider-v3",
   "snapshot": "2026-11-29",
   "versions": 11,
   "dimensions": 8,
@@ -14,7 +14,11 @@
     "zh-CN"
   ],
   "language_preference_persisted": true,
-  "text_only_update": true,
+  "text_only_update": false,
   "media_unchanged": true,
-  "updated_UTC": "2026-11-29T16:10:41.833021+00:00"
+  "updated_UTC": "2026-11-29T16:31:20.943268+00:00",
+  "score_slider": true,
+  "score_animation": "ease-in-out score interpolation; spring thumb snapping",
+  "score_endpoints_unchanged": true,
+  "prompt_summaries": "Abridged instructions; complete original prompts remain expandable"
 }
