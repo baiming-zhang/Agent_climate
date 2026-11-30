@@ -1,24 +1,20 @@
 {
-  "release": "hangzhou-scorecard-20261130-score-slider-v3",
+  "release": "hangzhou-actual-metrics-20261130-v4",
   "snapshot": "2026-11-29",
+  "updated_UTC": "2026-11-30T12:41:37.009302+00:00",
   "versions": 11,
-  "dimensions": 8,
-  "checks": 352,
-  "adjacent_comparison_videos": 9,
-  "final_capability_score": 87.5,
-  "observed_prediction_accuracy": "not_assessed",
-  "media": "Existing published original clips, loaded on demand",
+  "actual_metric_records": 169,
+  "matched_field_pairs": 9,
   "new_solver_steps": 0,
-  "ui_languages": [
+  "new_video_frames_rendered": 0,
+  "arbitrary_rubric_removed": true,
+  "linear_error_scale": "100*(1-E/E0)",
+  "initial_reference_error_required": true,
+  "aggregate_value": null,
+  "aggregate_status": "not_assessed_missing_initial_reference_errors",
+  "languages": [
     "en",
     "zh-CN"
   ],
-  "language_preference_persisted": true,
-  "text_only_update": false,
-  "media_unchanged": true,
-  "updated_UTC": "2026-11-29T16:31:20.943268+00:00",
-  "score_slider": true,
-  "score_animation": "ease-in-out score interpolation; spring thumb snapping",
-  "score_endpoints_unchanged": true,
-  "prompt_summaries": "Abridged instructions; complete original prompts remain expandable"
+  "media_unchanged": true
 }
