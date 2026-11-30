@@ -1,7 +1,7 @@
 {
-  "release": "hangzhou-actual-metrics-20261130-v4",
+  "release": "hangzhou-actual-metrics-20261130-v5-compact",
   "snapshot": "2026-11-29",
-  "updated_UTC": "2026-11-30T12:41:37.009302+00:00",
+  "updated_UTC": "2026-11-30T13:41:32.455932+00:00",
   "versions": 11,
   "actual_metric_records": 169,
   "matched_field_pairs": 9,
@@ -16,5 +16,7 @@
     "en",
     "zh-CN"
   ],
-  "media_unchanged": true
+  "media_unchanged": true,
+  "compact_copy": true,
+  "technical_details_collapsed": true
 }
