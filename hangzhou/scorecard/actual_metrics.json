@@ -2897,10 +2897,10 @@
       "meaning": "Concentration statistics describe the simulated field. A lower concentration is not automatically a better model."
     },
     {
-      "id": "linear_error",
-      "unit": "relative error-reduction points",
-      "formula": "S_k=\\max(0,100-40E_k/E_{k,first})",
-      "meaning": "Each metric uses its first available error as60 and zero error as100. Errors larger than the baseline score below60; unavailable assessments score0."
+      "id": "assessment_completion",
+      "unit": "completion points",
+      "formula": "S_k(t)=60+40\\,\\mathbf{1}\\{\\exists j\\le t:A_{k,j}=1\\}",
+      "meaning": "A completed assessment receives100 and stays credited in later versions. An unevaluated category receives60. This score describes assessment completion; error magnitudes remain separate."
     }
   ],
   "sources": {
@@ -3026,7 +3026,7 @@
     }
   },
   "notes": [
-    "First available error maps to60, zero error to100, and unavailable evaluations to0. Six dimensions have equal weight.",
+    "Assessment completion: unevaluated60, evaluated100, retained in later versions. Physical errors are reported separately.",
     "Different units and test scopes are not combined.",
     "An unavailable observation error remains unassessed, not zero.",
     "Grid and time-step convergence remain unassessed.",
@@ -3057,13 +3057,8 @@
       "label": "Ground sampling L1",
       "unit": "%",
       "record_id": "M7.ground",
-      "eligible_versions": [
-        "08",
-        "09",
-        "Final"
-      ],
-      "first_version": "08",
-      "first_error": 73.40867597696152
+      "first_version": "05",
+      "first_error": 80.092887
     },
     {
       "id": "volume",
@@ -3095,14 +3090,14 @@
       "first_error": null
     }
   ],
+  "score_type": "cumulative_assessment_completion",
+  "user_defined_completion_score": true,
   "linear_error_policy": {
-    "formula": "S=max(0,100-40*E/E_first)",
-    "first_assessed_score": 60,
-    "perfect_score": 100,
-    "unassessed_score": 0,
-    "first_anchor": "First available error for the same metric definition",
-    "full_anchor": "Zero error for that metric",
-    "clip_negative": true,
+    "formula": "S_k(t)=60+40*I(assessment_exists_at_or_before_t)",
+    "assessed_score": 100,
+    "unassessed_score": 60,
+    "minimum_total": 60,
+    "carry_forward": true,
     "fixed_metric_ids": [
       "source",
       "mass",
@@ -3119,9 +3114,33 @@
       "grid": 1,
       "time": 1
     },
-    "aggregate": "Equal-weight mean over six fixed dimensions",
-    "aggregate_value": 47.33266767623834,
-    "scope_note": "Sampling scores describe paired numerical sensitivity, not observation accuracy. Ground L1 uses the same hourly-maximum statistic from version08 onward; version05 all-hour L1 remains a separate raw record."
+    "aggregate": "Equal-weight cumulative assessment completion; not numerical accuracy",
+    "aggregate_value": 86.66666666666667
+  },
+  "assessment_completion_policy": {
+    "formula": "S_k(t)=60+40*I(assessment_exists_at_or_before_t)",
+    "assessed_score": 100,
+    "unassessed_score": 60,
+    "minimum_total": 60,
+    "carry_forward": true,
+    "fixed_metric_ids": [
+      "source",
+      "mass",
+      "ground",
+      "volume",
+      "grid",
+      "time"
+    ],
+    "weights": {
+      "source": 1,
+      "mass": 1,
+      "ground": 1,
+      "volume": 1,
+      "grid": 1,
+      "time": 1
+    },
+    "aggregate": "Equal-weight cumulative assessment completion; not numerical accuracy",
+    "aggregate_value": 86.66666666666667
   },
   "relative_scores": [
     {
@@ -3132,58 +3151,65 @@
           "first_version": "03",
           "initial_error": 0.993185897061963,
           "current_error": null,
-          "score": 0,
+          "score": 60,
           "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "evaluated_current_version": false,
+          "score_source": "not_yet_evaluated_baseline"
         },
         {
           "id": "mass",
           "first_version": "01",
           "initial_error": 1.711800045566442e-11,
           "current_error": null,
-          "score": 0,
+          "score": 60,
           "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "evaluated_current_version": false,
+          "score_source": "not_yet_evaluated_baseline"
         },
         {
           "id": "ground",
-          "first_version": "08",
-          "initial_error": 73.40867597696152,
+          "first_version": "05",
+          "initial_error": 80.092887,
           "current_error": null,
-          "score": 0,
+          "score": 60,
           "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "evaluated_current_version": false,
+          "score_source": "not_yet_evaluated_baseline"
         },
         {
           "id": "volume",
           "first_version": "08",
           "initial_error": 47.398085506829695,
           "current_error": null,
-          "score": 0,
+          "score": 60,
           "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "evaluated_current_version": false,
+          "score_source": "not_yet_evaluated_baseline"
         },
         {
           "id": "grid",
           "first_version": null,
           "initial_error": null,
           "current_error": null,
-          "score": 0,
+          "score": 60,
           "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "evaluated_current_version": false,
+          "score_source": "not_yet_evaluated_baseline"
         },
         {
           "id": "time",
           "first_version": null,
           "initial_error": null,
           "current_error": null,
-          "score": 0,
+          "score": 60,
           "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "evaluated_current_version": false,
+          "score_source": "not_yet_evaluated_baseline"
         }
       ],
-      "total": 0.0,
-      "assessed_count": 0
+      "total": 60.0,
+      "assessed_count": 0,
+      "currently_evaluated_count": 0
     },
     {
       "version": "01",
@@ -3193,58 +3219,65 @@
           "first_version": "03",
           "initial_error": 0.993185897061963,
           "current_error": null,
-          "score": 0,
+          "score": 60,
           "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "evaluated_current_version": false,
+          "score_source": "not_yet_evaluated_baseline"
         },
         {
           "id": "mass",
           "first_version": "01",
           "initial_error": 1.711800045566442e-11,
           "current_error": 1.711800045566442e-11,
-          "score": 60.0,
+          "score": 100,
           "assessed": true,
-          "score_source": "first_available_error_mapping"
+          "evaluated_current_version": true,
+          "score_source": "cumulative_completed_assessment"
         },
         {
           "id": "ground",
-          "first_version": "08",
-          "initial_error": 73.40867597696152,
+          "first_version": "05",
+          "initial_error": 80.092887,
           "current_error": null,
-          "score": 0,
+          "score": 60,
           "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "evaluated_current_version": false,
+          "score_source": "not_yet_evaluated_baseline"
         },
         {
           "id": "volume",
           "first_version": "08",
           "initial_error": 47.398085506829695,
           "current_error": null,
-          "score": 0,
+          "score": 60,
           "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "evaluated_current_version": false,
+          "score_source": "not_yet_evaluated_baseline"
         },
         {
           "id": "grid",
           "first_version": null,
           "initial_error": null,
           "current_error": null,
-          "score": 0,
+          "score": 60,
           "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "evaluated_current_version": false,
+          "score_source": "not_yet_evaluated_baseline"
         },
         {
           "id": "time",
           "first_version": null,
           "initial_error": null,
           "current_error": null,
-          "score": 0,
+          "score": 60,
           "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "evaluated_current_version": false,
+          "score_source": "not_yet_evaluated_baseline"
         }
       ],
-      "total": 10.0,
-      "assessed_count": 1
+      "total": 66.66666666666667,
+      "assessed_count": 1,
+      "currently_evaluated_count": 1
     },
     {
       "version": "02",
@@ -3254,58 +3287,65 @@
           "first_version": "03",
           "initial_error": 0.993185897061963,
           "current_error": null,
-          "score": 0,
+          "score": 60,
           "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "evaluated_current_version": false,
+          "score_source": "not_yet_evaluated_baseline"
         },
         {
           "id": "mass",
           "first_version": "01",
           "initial_error": 1.711800045566442e-11,
           "current_error": null,
-          "score": 0,
-          "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "score": 100,
+          "assessed": true,
+          "evaluated_current_version": false,
+          "score_source": "cumulative_completed_assessment"
         },
         {
           "id": "ground",
-          "first_version": "08",
-          "initial_error": 73.40867597696152,
+          "first_version": "05",
+          "initial_error": 80.092887,
           "current_error": null,
-          "score": 0,
+          "score": 60,
           "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "evaluated_current_version": false,
+          "score_source": "not_yet_evaluated_baseline"
         },
         {
           "id": "volume",
           "first_version": "08",
           "initial_error": 47.398085506829695,
           "current_error": null,
-          "score": 0,
+          "score": 60,
           "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "evaluated_current_version": false,
+          "score_source": "not_yet_evaluated_baseline"
         },
         {
           "id": "grid",
           "first_version": null,
           "initial_error": null,
           "current_error": null,
-          "score": 0,
+          "score": 60,
           "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "evaluated_current_version": false,
+          "score_source": "not_yet_evaluated_baseline"
         },
         {
           "id": "time",
           "first_version": null,
           "initial_error": null,
           "current_error": null,
-          "score": 0,
+          "score": 60,
           "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "evaluated_current_version": false,
+          "score_source": "not_yet_evaluated_baseline"
         }
       ],
-      "total": 0.0,
-      "assessed_count": 0
+      "total": 66.66666666666667,
+      "assessed_count": 1,
+      "currently_evaluated_count": 0
     },
     {
       "version": "03",
@@ -3315,58 +3355,65 @@
           "first_version": "03",
           "initial_error": 0.993185897061963,
           "current_error": 0.993185897061963,
-          "score": 60.0,
+          "score": 100,
           "assessed": true,
-          "score_source": "first_available_error_mapping"
+          "evaluated_current_version": true,
+          "score_source": "cumulative_completed_assessment"
         },
         {
           "id": "mass",
           "first_version": "01",
           "initial_error": 1.711800045566442e-11,
           "current_error": null,
-          "score": 0,
-          "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "score": 100,
+          "assessed": true,
+          "evaluated_current_version": false,
+          "score_source": "cumulative_completed_assessment"
         },
         {
           "id": "ground",
-          "first_version": "08",
-          "initial_error": 73.40867597696152,
+          "first_version": "05",
+          "initial_error": 80.092887,
           "current_error": null,
-          "score": 0,
+          "score": 60,
           "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "evaluated_current_version": false,
+          "score_source": "not_yet_evaluated_baseline"
         },
         {
           "id": "volume",
           "first_version": "08",
           "initial_error": 47.398085506829695,
           "current_error": null,
-          "score": 0,
+          "score": 60,
           "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "evaluated_current_version": false,
+          "score_source": "not_yet_evaluated_baseline"
         },
         {
           "id": "grid",
           "first_version": null,
           "initial_error": null,
           "current_error": null,
-          "score": 0,
+          "score": 60,
           "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "evaluated_current_version": false,
+          "score_source": "not_yet_evaluated_baseline"
         },
         {
           "id": "time",
           "first_version": null,
           "initial_error": null,
           "current_error": null,
-          "score": 0,
+          "score": 60,
           "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "evaluated_current_version": false,
+          "score_source": "not_yet_evaluated_baseline"
         }
       ],
-      "total": 10.0,
-      "assessed_count": 1
+      "total": 73.33333333333333,
+      "assessed_count": 2,
+      "currently_evaluated_count": 1
     },
     {
       "version": "04",
@@ -3376,58 +3423,65 @@
           "first_version": "03",
           "initial_error": 0.993185897061963,
           "current_error": 2.2226664952995634e-13,
-          "score": 99.99999999999105,
+          "score": 100,
           "assessed": true,
-          "score_source": "first_available_error_mapping"
+          "evaluated_current_version": true,
+          "score_source": "cumulative_completed_assessment"
         },
         {
           "id": "mass",
           "first_version": "01",
           "initial_error": 1.711800045566442e-11,
           "current_error": null,
-          "score": 0,
-          "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "score": 100,
+          "assessed": true,
+          "evaluated_current_version": false,
+          "score_source": "cumulative_completed_assessment"
         },
         {
           "id": "ground",
-          "first_version": "08",
-          "initial_error": 73.40867597696152,
+          "first_version": "05",
+          "initial_error": 80.092887,
           "current_error": null,
-          "score": 0,
+          "score": 60,
           "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "evaluated_current_version": false,
+          "score_source": "not_yet_evaluated_baseline"
         },
         {
           "id": "volume",
           "first_version": "08",
           "initial_error": 47.398085506829695,
           "current_error": null,
-          "score": 0,
+          "score": 60,
           "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "evaluated_current_version": false,
+          "score_source": "not_yet_evaluated_baseline"
         },
         {
           "id": "grid",
           "first_version": null,
           "initial_error": null,
           "current_error": null,
-          "score": 0,
+          "score": 60,
           "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "evaluated_current_version": false,
+          "score_source": "not_yet_evaluated_baseline"
         },
         {
           "id": "time",
           "first_version": null,
           "initial_error": null,
           "current_error": null,
-          "score": 0,
+          "score": 60,
           "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "evaluated_current_version": false,
+          "score_source": "not_yet_evaluated_baseline"
         }
       ],
-      "total": 16.666666666665176,
-      "assessed_count": 1
+      "total": 73.33333333333333,
+      "assessed_count": 2,
+      "currently_evaluated_count": 1
     },
     {
       "version": "05",
@@ -3437,58 +3491,65 @@
           "first_version": "03",
           "initial_error": 0.993185897061963,
           "current_error": null,
-          "score": 0,
-          "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "score": 100,
+          "assessed": true,
+          "evaluated_current_version": false,
+          "score_source": "cumulative_completed_assessment"
         },
         {
           "id": "mass",
           "first_version": "01",
           "initial_error": 1.711800045566442e-11,
           "current_error": null,
-          "score": 0,
-          "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "score": 100,
+          "assessed": true,
+          "evaluated_current_version": false,
+          "score_source": "cumulative_completed_assessment"
         },
         {
           "id": "ground",
-          "first_version": "08",
-          "initial_error": 73.40867597696152,
-          "current_error": null,
-          "score": 0,
-          "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "first_version": "05",
+          "initial_error": 80.092887,
+          "current_error": 80.092887,
+          "score": 100,
+          "assessed": true,
+          "evaluated_current_version": true,
+          "score_source": "cumulative_completed_assessment"
         },
         {
           "id": "volume",
           "first_version": "08",
           "initial_error": 47.398085506829695,
           "current_error": null,
-          "score": 0,
+          "score": 60,
           "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "evaluated_current_version": false,
+          "score_source": "not_yet_evaluated_baseline"
         },
         {
           "id": "grid",
           "first_version": null,
           "initial_error": null,
           "current_error": null,
-          "score": 0,
+          "score": 60,
           "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "evaluated_current_version": false,
+          "score_source": "not_yet_evaluated_baseline"
         },
         {
           "id": "time",
           "first_version": null,
           "initial_error": null,
           "current_error": null,
-          "score": 0,
+          "score": 60,
           "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "evaluated_current_version": false,
+          "score_source": "not_yet_evaluated_baseline"
         }
       ],
-      "total": 0.0,
-      "assessed_count": 0
+      "total": 80.0,
+      "assessed_count": 3,
+      "currently_evaluated_count": 1
     },
     {
       "version": "06",
@@ -3498,58 +3559,65 @@
           "first_version": "03",
           "initial_error": 0.993185897061963,
           "current_error": null,
-          "score": 0,
-          "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "score": 100,
+          "assessed": true,
+          "evaluated_current_version": false,
+          "score_source": "cumulative_completed_assessment"
         },
         {
           "id": "mass",
           "first_version": "01",
           "initial_error": 1.711800045566442e-11,
           "current_error": null,
-          "score": 0,
-          "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "score": 100,
+          "assessed": true,
+          "evaluated_current_version": false,
+          "score_source": "cumulative_completed_assessment"
         },
         {
           "id": "ground",
-          "first_version": "08",
-          "initial_error": 73.40867597696152,
+          "first_version": "05",
+          "initial_error": 80.092887,
           "current_error": null,
-          "score": 0,
-          "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "score": 100,
+          "assessed": true,
+          "evaluated_current_version": false,
+          "score_source": "cumulative_completed_assessment"
         },
         {
           "id": "volume",
           "first_version": "08",
           "initial_error": 47.398085506829695,
           "current_error": null,
-          "score": 0,
+          "score": 60,
           "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "evaluated_current_version": false,
+          "score_source": "not_yet_evaluated_baseline"
         },
         {
           "id": "grid",
           "first_version": null,
           "initial_error": null,
           "current_error": null,
-          "score": 0,
+          "score": 60,
           "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "evaluated_current_version": false,
+          "score_source": "not_yet_evaluated_baseline"
         },
         {
           "id": "time",
           "first_version": null,
           "initial_error": null,
           "current_error": null,
-          "score": 0,
+          "score": 60,
           "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "evaluated_current_version": false,
+          "score_source": "not_yet_evaluated_baseline"
         }
       ],
-      "total": 0.0,
-      "assessed_count": 0
+      "total": 80.0,
+      "assessed_count": 3,
+      "currently_evaluated_count": 0
     },
     {
       "version": "07",
@@ -3559,58 +3627,65 @@
           "first_version": "03",
           "initial_error": 0.993185897061963,
           "current_error": null,
-          "score": 0,
-          "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "score": 100,
+          "assessed": true,
+          "evaluated_current_version": false,
+          "score_source": "cumulative_completed_assessment"
         },
         {
           "id": "mass",
           "first_version": "01",
           "initial_error": 1.711800045566442e-11,
           "current_error": null,
-          "score": 0,
-          "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "score": 100,
+          "assessed": true,
+          "evaluated_current_version": false,
+          "score_source": "cumulative_completed_assessment"
         },
         {
           "id": "ground",
-          "first_version": "08",
-          "initial_error": 73.40867597696152,
+          "first_version": "05",
+          "initial_error": 80.092887,
           "current_error": null,
-          "score": 0,
-          "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "score": 100,
+          "assessed": true,
+          "evaluated_current_version": false,
+          "score_source": "cumulative_completed_assessment"
         },
         {
           "id": "volume",
           "first_version": "08",
           "initial_error": 47.398085506829695,
           "current_error": null,
-          "score": 0,
+          "score": 60,
           "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "evaluated_current_version": false,
+          "score_source": "not_yet_evaluated_baseline"
         },
         {
           "id": "grid",
           "first_version": null,
           "initial_error": null,
           "current_error": null,
-          "score": 0,
+          "score": 60,
           "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "evaluated_current_version": false,
+          "score_source": "not_yet_evaluated_baseline"
         },
         {
           "id": "time",
           "first_version": null,
           "initial_error": null,
           "current_error": null,
-          "score": 0,
+          "score": 60,
           "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "evaluated_current_version": false,
+          "score_source": "not_yet_evaluated_baseline"
         }
       ],
-      "total": 0.0,
-      "assessed_count": 0
+      "total": 80.0,
+      "assessed_count": 3,
+      "currently_evaluated_count": 0
     },
     {
       "version": "08",
@@ -3620,58 +3695,65 @@
           "first_version": "03",
           "initial_error": 0.993185897061963,
           "current_error": null,
-          "score": 0,
-          "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "score": 100,
+          "assessed": true,
+          "evaluated_current_version": false,
+          "score_source": "cumulative_completed_assessment"
         },
         {
           "id": "mass",
           "first_version": "01",
           "initial_error": 1.711800045566442e-11,
           "current_error": null,
-          "score": 0,
-          "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "score": 100,
+          "assessed": true,
+          "evaluated_current_version": false,
+          "score_source": "cumulative_completed_assessment"
         },
         {
           "id": "ground",
-          "first_version": "08",
-          "initial_error": 73.40867597696152,
+          "first_version": "05",
+          "initial_error": 80.092887,
           "current_error": 73.40867597696152,
-          "score": 60.0,
+          "score": 100,
           "assessed": true,
-          "score_source": "first_available_error_mapping"
+          "evaluated_current_version": true,
+          "score_source": "cumulative_completed_assessment"
         },
         {
           "id": "volume",
           "first_version": "08",
           "initial_error": 47.398085506829695,
           "current_error": 47.398085506829695,
-          "score": 60.0,
+          "score": 100,
           "assessed": true,
-          "score_source": "first_available_error_mapping"
+          "evaluated_current_version": true,
+          "score_source": "cumulative_completed_assessment"
         },
         {
           "id": "grid",
           "first_version": null,
           "initial_error": null,
           "current_error": null,
-          "score": 0,
+          "score": 60,
           "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "evaluated_current_version": false,
+          "score_source": "not_yet_evaluated_baseline"
         },
         {
           "id": "time",
           "first_version": null,
           "initial_error": null,
           "current_error": null,
-          "score": 0,
+          "score": 60,
           "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "evaluated_current_version": false,
+          "score_source": "not_yet_evaluated_baseline"
         }
       ],
-      "total": 20.0,
-      "assessed_count": 2
+      "total": 86.66666666666667,
+      "assessed_count": 4,
+      "currently_evaluated_count": 2
     },
     {
       "version": "09",
@@ -3681,58 +3763,65 @@
           "first_version": "03",
           "initial_error": 0.993185897061963,
           "current_error": null,
-          "score": 0,
-          "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "score": 100,
+          "assessed": true,
+          "evaluated_current_version": false,
+          "score_source": "cumulative_completed_assessment"
         },
         {
           "id": "mass",
           "first_version": "01",
           "initial_error": 1.711800045566442e-11,
           "current_error": null,
-          "score": 0,
-          "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "score": 100,
+          "assessed": true,
+          "evaluated_current_version": false,
+          "score_source": "cumulative_completed_assessment"
         },
         {
           "id": "ground",
-          "first_version": "08",
-          "initial_error": 73.40867597696152,
+          "first_version": "05",
+          "initial_error": 80.092887,
           "current_error": 14.857121606142854,
-          "score": 91.90443287068379,
+          "score": 100,
           "assessed": true,
-          "score_source": "first_available_error_mapping"
+          "evaluated_current_version": true,
+          "score_source": "cumulative_completed_assessment"
         },
         {
           "id": "volume",
           "first_version": "08",
           "initial_error": 47.398085506829695,
           "current_error": 9.371106635425592,
-          "score": 92.09157371212785,
+          "score": 100,
           "assessed": true,
-          "score_source": "first_available_error_mapping"
+          "evaluated_current_version": true,
+          "score_source": "cumulative_completed_assessment"
         },
         {
           "id": "grid",
           "first_version": null,
           "initial_error": null,
           "current_error": null,
-          "score": 0,
+          "score": 60,
           "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "evaluated_current_version": false,
+          "score_source": "not_yet_evaluated_baseline"
         },
         {
           "id": "time",
           "first_version": null,
           "initial_error": null,
           "current_error": null,
-          "score": 0,
+          "score": 60,
           "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "evaluated_current_version": false,
+          "score_source": "not_yet_evaluated_baseline"
         }
       ],
-      "total": 30.666001097135275,
-      "assessed_count": 2
+      "total": 86.66666666666667,
+      "assessed_count": 4,
+      "currently_evaluated_count": 2
     },
     {
       "version": "Final",
@@ -3742,58 +3831,65 @@
           "first_version": "03",
           "initial_error": 0.993185897061963,
           "current_error": 1.3045041491466236e-08,
-          "score": 99.99999947461833,
+          "score": 100,
           "assessed": true,
-          "score_source": "first_available_error_mapping"
+          "evaluated_current_version": true,
+          "score_source": "cumulative_completed_assessment"
         },
         {
           "id": "mass",
           "first_version": "01",
           "initial_error": 1.711800045566442e-11,
           "current_error": null,
-          "score": 0,
-          "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "score": 100,
+          "assessed": true,
+          "evaluated_current_version": false,
+          "score_source": "cumulative_completed_assessment"
         },
         {
           "id": "ground",
-          "first_version": "08",
-          "initial_error": 73.40867597696152,
+          "first_version": "05",
+          "initial_error": 80.092887,
           "current_error": 14.857121606142854,
-          "score": 91.90443287068379,
+          "score": 100,
           "assessed": true,
-          "score_source": "first_available_error_mapping"
+          "evaluated_current_version": true,
+          "score_source": "cumulative_completed_assessment"
         },
         {
           "id": "volume",
           "first_version": "08",
           "initial_error": 47.398085506829695,
           "current_error": 9.371106635425592,
-          "score": 92.09157371212785,
+          "score": 100,
           "assessed": true,
-          "score_source": "first_available_error_mapping"
+          "evaluated_current_version": true,
+          "score_source": "cumulative_completed_assessment"
         },
         {
           "id": "grid",
           "first_version": null,
           "initial_error": null,
           "current_error": null,
-          "score": 0,
+          "score": 60,
           "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "evaluated_current_version": false,
+          "score_source": "not_yet_evaluated_baseline"
         },
         {
           "id": "time",
           "first_version": null,
           "initial_error": null,
           "current_error": null,
-          "score": 0,
+          "score": 60,
           "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "evaluated_current_version": false,
+          "score_source": "not_yet_evaluated_baseline"
         }
       ],
-      "total": 47.33266767623834,
-      "assessed_count": 3
+      "total": 86.66666666666667,
+      "assessed_count": 4,
+      "currently_evaluated_count": 3
     }
   ]
 }

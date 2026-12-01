@@ -1,17 +1,16 @@
 {
-  "release": "hangzhou-relative-scores-20261130-v7-first-available",
+  "release": "hangzhou-assessment-completion-v8",
   "snapshot": "2026-11-29",
-  "updated_UTC": "2026-12-01T06:31:13.295461+00:00",
+  "updated_UTC": "2026-12-01T13:12:12.353029+00:00",
   "versions": 11,
   "actual_metric_records": 169,
   "matched_field_pairs": 9,
   "new_solver_steps": 0,
   "new_video_frames_rendered": 0,
   "arbitrary_rubric_removed": true,
-  "linear_error_scale": "max(0,100-40*E/E_first)",
   "initial_reference_error_required": false,
-  "aggregate_value": 47.33266767623834,
-  "aggregate_status": "computed_first_available_60_baseline",
+  "aggregate_value": 86.66666666666667,
+  "aggregate_status": "computed_cumulative_assessment_completion",
   "languages": [
     "en",
     "zh-CN"
@@ -19,12 +18,16 @@
   "media_unchanged": true,
   "compact_copy": true,
   "technical_details_collapsed": true,
-  "unassessed_score": 0,
+  "unassessed_score": 60,
   "fixed_metric_count": 6,
   "score_weights": "equal",
   "raw_missing_measurements": "null",
   "relative_scores_csv": true,
-  "first_available_error_reference": true,
-  "first_assessed_score": 60,
-  "score_animation": true
+  "first_assessed_score": 100,
+  "score_animation": true,
+  "score_type": "cumulative_assessment_completion",
+  "assessed_score": 100,
+  "minimum_total": 60,
+  "carry_forward": true,
+  "user_defined_completion_score": true
 }
