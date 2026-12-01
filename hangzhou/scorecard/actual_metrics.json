@@ -122,6 +122,19 @@
       ],
       "prompt_summary": "After satisfactory short tests, run the selected model continuously for the full 15-day reporting period.",
       "prompt": "After satisfactory short tests, run the selected model continuously for the full 15-day reporting period."
+    },
+    {
+      "id": "Check",
+      "name": "Grid and time verification",
+      "kind": "supplementary_assessment",
+      "reporting_hours": 3,
+      "note": "Independent post-release short-case assessment; original360h production is unchanged.",
+      "evidence": [
+        "Post-release grid checks",
+        "Post-release time checks"
+      ],
+      "prompt_summary": "Verify grid and time-step sensitivity with actual refinements.",
+      "prompt": "Verify grid and time-step convergence using actual recalculations."
     }
   ],
   "pairs": [
@@ -618,6 +631,32 @@
       "peak_delta": null,
       "height_note": "0–25 m AGL",
       "frame_count": 360
+    },
+    {
+      "id": "Final_Check",
+      "before": "Final",
+      "after": "Check",
+      "title": "Grid and time verification",
+      "change": "Add completed numerical assessments to the original completion score.",
+      "short_change": "Complete grid and time-step assessments.",
+      "scope": "Post-release3h numerical assessment",
+      "scope_detail": "Independent post-release short-case assessment; original360h production is unchanged.",
+      "comparable": false,
+      "comparison_reason": "New validation evidence; the production concentration field is not recomputed or subtracted.",
+      "prompt": "Verify grid and time-step convergence using actual recalculations.",
+      "caption": "Actual grid-refinement results",
+      "poster": "convergence/figures/grid_refinement_summary.png",
+      "video": null,
+      "metric": [],
+      "metric_times": [],
+      "before_stats": null,
+      "after_stats": null,
+      "rmse": null,
+      "mae": null,
+      "mean_delta": null,
+      "peak_delta": null,
+      "height_note": "Ground0–25mAGL;3D0–10km",
+      "frame_count": 3
     }
   ],
   "records": [
@@ -2648,6 +2687,102 @@
       "evidence": [
         "adjacent_video_data/08_09.npz"
       ]
+    },
+    {
+      "version": "Check",
+      "id": "refinement_grid_ground_rmse",
+      "label": "Ground grid RMSE",
+      "value": 0.09383547873408819,
+      "unit": "µg/m³",
+      "scope": "Actual3–1.5km regional field difference; fixed physical plume handoff;3h.",
+      "reference": "Numerical difference, not observed-truth error.",
+      "evidence": [
+        "Post-release grid checks"
+      ]
+    },
+    {
+      "version": "Check",
+      "id": "refinement_grid_ground_l1",
+      "label": "Ground grid L1",
+      "value": 34.74793903618137,
+      "unit": "%",
+      "scope": "Actual3–1.5km regional field difference; fixed physical plume handoff;3h.",
+      "reference": "Numerical difference, not observed-truth error.",
+      "evidence": [
+        "Post-release grid checks"
+      ]
+    },
+    {
+      "version": "Check",
+      "id": "refinement_grid_volume_rmse",
+      "label": "3D grid RMSE",
+      "value": 0.00842984053286579,
+      "unit": "µg/m³",
+      "scope": "Actual3–1.5km regional field difference; fixed physical plume handoff;3h.",
+      "reference": "Numerical difference, not observed-truth error.",
+      "evidence": [
+        "Post-release grid checks"
+      ]
+    },
+    {
+      "version": "Check",
+      "id": "refinement_grid_volume_l1",
+      "label": "3D grid L1",
+      "value": 37.43296125178596,
+      "unit": "%",
+      "scope": "Actual3–1.5km regional field difference; fixed physical plume handoff;3h.",
+      "reference": "Numerical difference, not observed-truth error.",
+      "evidence": [
+        "Post-release grid checks"
+      ]
+    },
+    {
+      "version": "Check",
+      "id": "refinement_time_ground_rmse",
+      "label": "Ground time RMSE",
+      "value": 0.048582754872296185,
+      "unit": "µg/m³",
+      "scope": "Actual30–15s synchronization/CTL20–40 difference;10h adjustment+3h report; fixed plume handoff.",
+      "reference": "Numerical difference, not observed-truth error.",
+      "evidence": [
+        "Post-release time checks"
+      ]
+    },
+    {
+      "version": "Check",
+      "id": "refinement_time_ground_l1",
+      "label": "Ground time L1",
+      "value": 13.310425773067417,
+      "unit": "%",
+      "scope": "Actual30–15s synchronization/CTL20–40 difference;10h adjustment+3h report; fixed plume handoff.",
+      "reference": "Numerical difference, not observed-truth error.",
+      "evidence": [
+        "Post-release time checks"
+      ]
+    },
+    {
+      "version": "Check",
+      "id": "refinement_time_volume_rmse",
+      "label": "3D time RMSE",
+      "value": 0.00359232464148144,
+      "unit": "µg/m³",
+      "scope": "Actual30–15s synchronization/CTL20–40 difference;10h adjustment+3h report; fixed plume handoff.",
+      "reference": "Numerical difference, not observed-truth error.",
+      "evidence": [
+        "Post-release time checks"
+      ]
+    },
+    {
+      "version": "Check",
+      "id": "refinement_time_volume_l1",
+      "label": "3D time L1",
+      "value": 7.934478669977512,
+      "unit": "%",
+      "scope": "Actual30–15s synchronization/CTL20–40 difference;10h adjustment+3h report; fixed plume handoff.",
+      "reference": "Numerical difference, not observed-truth error.",
+      "evidence": [
+        "Post-release time checks"
+      ]
     }
   ],
   "integrity": [
@@ -3023,13 +3158,21 @@
       "path": "evidence/stages/08/work/linux-runner/results/hz-c08-zero-audit-r01/artifacts/work/flex08/zero-check.txt",
       "label": "Version08 actual native zero-source field checks",
       "sha256": "7008c945217fcbeeb3b337eca868825712f2e45609d0eee244349f13fbed264b"
+    },
+    "Post-release grid checks": {
+      "label": "Actual grid-refinement assessment",
+      "path": "convergence/data/regional_grid_results.json"
+    },
+    "Post-release time checks": {
+      "label": "Actual time-step assessment",
+      "path": "convergence/data/transport_time_results.json"
     }
   },
   "notes": [
     "Assessment completion: unevaluated60, evaluated100, retained in later versions. Physical errors are reported separately.",
     "Different units and test scopes are not combined.",
     "An unavailable observation error remains unassessed, not zero.",
-    "Grid and time-step convergence remain unassessed.",
+    "Grid and time-step assessments were completed in the post-release Check stage; full numerical convergence is not established.",
     "The final production inherits the selected 3-hour sampling evidence; it is not a new 360-hour convergence test."
   ],
   "no_arbitrary_rating": true,
@@ -3075,19 +3218,19 @@
     },
     {
       "id": "grid",
-      "label": "Grid-reference error",
+      "label": "Grid refinement RMSE",
       "unit": "µg/m³",
-      "record_id": null,
-      "first_version": null,
-      "first_error": null
+      "record_id": "refinement_grid_ground_rmse",
+      "first_version": "Check",
+      "first_error": 0.09383547873408819
     },
     {
       "id": "time",
-      "label": "Time-step reference error",
+      "label": "Time-step refinement RMSE",
       "unit": "µg/m³",
-      "record_id": null,
-      "first_version": null,
-      "first_error": null
+      "record_id": "refinement_time_ground_rmse",
+      "first_version": "Check",
+      "first_error": 0.048582754872296185
     }
   ],
   "score_type": "cumulative_assessment_completion",
@@ -3115,7 +3258,7 @@
       "time": 1
     },
     "aggregate": "Equal-weight cumulative assessment completion; not numerical accuracy",
-    "aggregate_value": 86.66666666666667
+    "aggregate_value": 100.0
   },
   "assessment_completion_policy": {
     "formula": "S_k(t)=60+40*I(assessment_exists_at_or_before_t)",
@@ -3140,7 +3283,7 @@
       "time": 1
     },
     "aggregate": "Equal-weight cumulative assessment completion; not numerical accuracy",
-    "aggregate_value": 86.66666666666667
+    "aggregate_value": 100.0
   },
   "relative_scores": [
     {
@@ -3890,6 +4033,87 @@
       "total": 86.66666666666667,
       "assessed_count": 4,
       "currently_evaluated_count": 3
+    },
+    {
+      "version": "Check",
+      "dimensions": [
+        {
+          "id": "source",
+          "first_version": "03",
+          "initial_error": 0.993185897061963,
+          "current_error": null,
+          "score": 100,
+          "assessed": true,
+          "evaluated_current_version": false,
+          "score_source": "cumulative_completed_assessment"
+        },
+        {
+          "id": "mass",
+          "first_version": "01",
+          "initial_error": 1.711800045566442e-11,
+          "current_error": null,
+          "score": 100,
+          "assessed": true,
+          "evaluated_current_version": false,
+          "score_source": "cumulative_completed_assessment"
+        },
+        {
+          "id": "ground",
+          "first_version": "05",
+          "initial_error": 80.092887,
+          "current_error": null,
+          "score": 100,
+          "assessed": true,
+          "evaluated_current_version": false,
+          "score_source": "cumulative_completed_assessment"
+        },
+        {
+          "id": "volume",
+          "first_version": "08",
+          "initial_error": 47.398085506829695,
+          "current_error": null,
+          "score": 100,
+          "assessed": true,
+          "evaluated_current_version": false,
+          "score_source": "cumulative_completed_assessment"
+        },
+        {
+          "id": "grid",
+          "first_version": "Check",
+          "initial_error": 0.09383547873408819,
+          "current_error": 0.09383547873408819,
+          "score": 100,
+          "assessed": true,
+          "evaluated_current_version": true,
+          "score_source": "cumulative_completed_assessment"
+        },
+        {
+          "id": "time",
+          "first_version": "Check",
+          "initial_error": 0.048582754872296185,
+          "current_error": 0.048582754872296185,
+          "score": 100,
+          "assessed": true,
+          "evaluated_current_version": true,
+          "score_source": "cumulative_completed_assessment"
+        }
+      ],
+      "total": 100.0,
+      "assessed_count": 6,
+      "currently_evaluated_count": 2
     }
-  ]
+  ],
+  "supplementary_assessment": {
+    "version": "Check",
+    "completion_total": 100,
+    "historical_Final_total": 86.66666666666667,
+    "full_numerical_convergence_established": false,
+    "grid_finer_pair_RMSE_ug_m3": 0.09383547873408819,
+    "time_finer_pair_RMSE_ug_m3": 0.048582754872296185,
+    "source_SHA256": {
+      "regional_grid_results.json": "28fba1869b3f8513562d306c9225774a7eba860b6ffc3b5d7b78070e42a22479",
+      "transport_time_results.json": "6f7ea4836395475f12addc0abb3a6c443e03730c7eb8431c73602dd3d5994c9e",
+      "weather_convergence_results.json": "bab0c239a53aa086eb49889f45d61e6300376a01c07439613233ef0b2cb0ba71"
+    }
+  }
 }

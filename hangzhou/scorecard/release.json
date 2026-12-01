@@ -1,15 +1,15 @@
 {
-  "release": "hangzhou-assessment-completion-v8",
+  "release": "hangzhou-assessment-completion-with-refinement-v9",
   "snapshot": "2026-11-29",
-  "updated_UTC": "2026-12-01T13:12:12.353029+00:00",
-  "versions": 11,
-  "actual_metric_records": 169,
+  "updated_UTC": "2026-12-01T21:51:44.463154+00:00",
+  "versions": 12,
+  "actual_metric_records": 177,
   "matched_field_pairs": 9,
   "new_solver_steps": 0,
   "new_video_frames_rendered": 0,
   "arbitrary_rubric_removed": true,
   "initial_reference_error_required": false,
-  "aggregate_value": 86.66666666666667,
+  "aggregate_value": 100,
   "aggregate_status": "computed_cumulative_assessment_completion",
   "languages": [
     "en",
@@ -29,5 +29,8 @@
   "assessed_score": 100,
   "minimum_total": 60,
   "carry_forward": true,
-  "user_defined_completion_score": true
+  "user_defined_completion_score": true,
+  "historical_Final_aggregate_value": 86.66666666666667,
+  "supplementary_assessment_id": "Check",
+  "full_numerical_convergence_established": false
 }
