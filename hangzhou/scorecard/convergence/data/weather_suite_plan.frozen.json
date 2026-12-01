@@ -1,0 +1,48 @@
+{
+  "created_UTC": "2026-12-01T15:10:17.735429+00:00",
+  "scope": "Three-hour numerical discretization check, not full15-day convergence",
+  "initialization_UTC": "2026-11-24T06:00:00Z",
+  "end_UTC": "2026-11-24T09:00:00Z",
+  "spatial_grids_child_m": [
+    6000,
+    3000,
+    1500
+  ],
+  "spatial_parent_dt_s": 9,
+  "spatial_child_dt_s": 3,
+  "temporal_parent_dt_s": [
+    18,
+    9,
+    4.5
+  ],
+  "temporal_child_dt_s": [
+    6,
+    3,
+    1.5
+  ],
+  "temporal_child_grid_m": 3000,
+  "MPI_layout": [
+    4,
+    2
+  ],
+  "physics": "Original native NoahMP4/Thompson/YSU; all physics entries copied unchanged",
+  "forcing": "Same frozen GFS intermediate files",
+  "domain_extent": "Same original Lambert domain; all horizontal dimensions and nest origins scale together",
+  "vertical_layers": 50,
+  "comparison": [
+    "U/V/W/theta/QV at50/100/300/1000/3000mAGL",
+    "T2/U10/V10/PSFC/PBLH/RAINNC",
+    "full shared domain; fixed conservative coarsening for space comparison",
+    "RMSE, relative L1 and observed refinement ratio/order",
+    "finite fields, positive layer thickness, pressure and native success/CFL logs"
+  ],
+  "not_established": [
+    "vertical-grid convergence",
+    "SO2 concentration convergence under refined weather",
+    "observation accuracy",
+    "15-day error bound"
+  ],
+  "original_namelist_sha256": "d02b26967d81e5b7d5b0bcf653bbc0573d7c550a74e60b553a76cf9cf6209544",
+  "native_wrf_sha256": "fd6b6f032a408e86cca5b617e506aff6122d78ab85d3ed0745fc1c3d41d62ae9",
+  "hardware_limits": "OS/hardware only; no agent-chosen RAM/RSS/reserved space/wall-time termination"
+}

@@ -1,0 +1,411 @@
+{
+  "UTC": "2026-12-01T17:25:22.863128+00:00",
+  "scope": "Common three-hour cold-start window; three time-refinement actual native WRF trajectories",
+  "AGL_comparison_heights_m": [
+    50.0,
+    100.0,
+    300.0,
+    1000.0,
+    3000.0
+  ],
+  "horizontal_support": "Native common3km cells for time refinement; fixed area aggregation to6km cells for space refinement",
+  "validity": {
+    "grid3000_dt18": [
+      {
+        "file": "wrfout_d01_2026-11-24_06:00:00",
+        "finite_required_fields": 16,
+        "minimum_layer_thickness_m": 24.077392329255872
+      },
+      {
+        "file": "wrfout_d01_2026-11-24_07:00:00",
+        "finite_required_fields": 16,
+        "minimum_layer_thickness_m": 24.103135192552145
+      },
+      {
+        "file": "wrfout_d01_2026-11-24_08:00:00",
+        "finite_required_fields": 16,
+        "minimum_layer_thickness_m": 24.066448430402488
+      },
+      {
+        "file": "wrfout_d01_2026-11-24_09:00:00",
+        "finite_required_fields": 16,
+        "minimum_layer_thickness_m": 23.981454120863418
+      },
+      {
+        "file": "wrfout_d02_2026-11-24_06:00:00",
+        "finite_required_fields": 16,
+        "minimum_layer_thickness_m": 23.686966448870407
+      },
+      {
+        "file": "wrfout_d02_2026-11-24_07:00:00",
+        "finite_required_fields": 16,
+        "minimum_layer_thickness_m": 23.68838580498027
+      },
+      {
+        "file": "wrfout_d02_2026-11-24_08:00:00",
+        "finite_required_fields": 16,
+        "minimum_layer_thickness_m": 23.651596724561614
+      },
+      {
+        "file": "wrfout_d02_2026-11-24_09:00:00",
+        "finite_required_fields": 16,
+        "minimum_layer_thickness_m": 23.566344316581535
+      }
+    ],
+    "grid3000_dt9": [
+      {
+        "file": "wrfout_d01_2026-11-24_06:00:00",
+        "finite_required_fields": 16,
+        "minimum_layer_thickness_m": 24.077392329255872
+      },
+      {
+        "file": "wrfout_d01_2026-11-24_07:00:00",
+        "finite_required_fields": 16,
+        "minimum_layer_thickness_m": 24.10251151288071
+      },
+      {
+        "file": "wrfout_d01_2026-11-24_08:00:00",
+        "finite_required_fields": 16,
+        "minimum_layer_thickness_m": 24.06592181941653
+      },
+      {
+        "file": "wrfout_d01_2026-11-24_09:00:00",
+        "finite_required_fields": 16,
+        "minimum_layer_thickness_m": 23.98011035510899
+      },
+      {
+        "file": "wrfout_d02_2026-11-24_06:00:00",
+        "finite_required_fields": 16,
+        "minimum_layer_thickness_m": 23.686966448870407
+      },
+      {
+        "file": "wrfout_d02_2026-11-24_07:00:00",
+        "finite_required_fields": 16,
+        "minimum_layer_thickness_m": 23.688609009489028
+      },
+      {
+        "file": "wrfout_d02_2026-11-24_08:00:00",
+        "finite_required_fields": 16,
+        "minimum_layer_thickness_m": 23.65004221598292
+      },
+      {
+        "file": "wrfout_d02_2026-11-24_09:00:00",
+        "finite_required_fields": 16,
+        "minimum_layer_thickness_m": 23.565424424306457
+      }
+    ],
+    "grid3000_dt4p5": [
+      {
+        "file": "wrfout_d01_2026-11-24_06:00:00",
+        "finite_required_fields": 16,
+        "minimum_layer_thickness_m": 24.077392329255872
+      },
+      {
+        "file": "wrfout_d01_2026-11-24_07:00:00",
+        "finite_required_fields": 16,
+        "minimum_layer_thickness_m": 24.101865012103644
+      },
+      {
+        "file": "wrfout_d01_2026-11-24_08:00:00",
+        "finite_required_fields": 16,
+        "minimum_layer_thickness_m": 24.06524277608321
+      },
+      {
+        "file": "wrfout_d01_2026-11-24_09:00:00",
+        "finite_required_fields": 16,
+        "minimum_layer_thickness_m": 23.979044130696593
+      },
+      {
+        "file": "wrfout_d02_2026-11-24_06:00:00",
+        "finite_required_fields": 16,
+        "minimum_layer_thickness_m": 23.686966448870407
+      },
+      {
+        "file": "wrfout_d02_2026-11-24_07:00:00",
+        "finite_required_fields": 16,
+        "minimum_layer_thickness_m": 23.687731162488262
+      },
+      {
+        "file": "wrfout_d02_2026-11-24_08:00:00",
+        "finite_required_fields": 16,
+        "minimum_layer_thickness_m": 23.64885002587289
+      },
+      {
+        "file": "wrfout_d02_2026-11-24_09:00:00",
+        "finite_required_fields": 16,
+        "minimum_layer_thickness_m": 23.564384569329377
+      }
+    ]
+  },
+  "coarsened_grid_center_alignment": {},
+  "comparisons": {
+    "weather_time_step": {
+      "cases": [
+        "grid3000_dt18",
+        "grid3000_dt9",
+        "grid3000_dt4p5"
+      ],
+      "metrics": {
+        "east_wind": {
+          "unit": "m/s",
+          "coarse_medium": {
+            "unit": "m/s",
+            "RMSE": 0.031657007084736496,
+            "MAE": 0.022771061330754648,
+            "maximum_absolute_difference": 0.5474818606929126,
+            "relative_L1_percent": 0.5495347542112712
+          },
+          "medium_fine": {
+            "unit": "m/s",
+            "RMSE": 0.031097651989238636,
+            "MAE": 0.021331379255056925,
+            "maximum_absolute_difference": 0.5714083708565996,
+            "relative_L1_percent": 0.5146921888532651
+          },
+          "successive_difference_decreased": true,
+          "both_pairs_exact": false,
+          "observed_order": 0.025719212127441937,
+          "interpretation": "Observed short-window refinement trend, not an observed truth error or full-period convergence guarantee."
+        },
+        "north_wind": {
+          "unit": "m/s",
+          "coarse_medium": {
+            "unit": "m/s",
+            "RMSE": 0.03539335044941318,
+            "MAE": 0.02242803693874645,
+            "maximum_absolute_difference": 1.4069898167635415,
+            "relative_L1_percent": 0.3543945800917941
+          },
+          "medium_fine": {
+            "unit": "m/s",
+            "RMSE": 0.03947291764938856,
+            "MAE": 0.02716847323514371,
+            "maximum_absolute_difference": 1.308237327320981,
+            "relative_L1_percent": 0.42816769994225073
+          },
+          "successive_difference_decreased": false,
+          "both_pairs_exact": false,
+          "observed_order": -0.15738482187138356,
+          "interpretation": "Observed short-window refinement trend, not an observed truth error or full-period convergence guarantee."
+        },
+        "vertical_wind": {
+          "unit": "m/s",
+          "coarse_medium": {
+            "unit": "m/s",
+            "RMSE": 0.003688321423937686,
+            "MAE": 0.001970296280248198,
+            "maximum_absolute_difference": 0.14370811844262246,
+            "relative_L1_percent": 2.755503063752629
+          },
+          "medium_fine": {
+            "unit": "m/s",
+            "RMSE": 0.003737240693846888,
+            "MAE": 0.002160660796866182,
+            "maximum_absolute_difference": 0.13879306873769198,
+            "relative_L1_percent": 3.0235135855873265
+          },
+          "successive_difference_decreased": false,
+          "both_pairs_exact": false,
+          "observed_order": -0.019009095346490052,
+          "interpretation": "Observed short-window refinement trend, not an observed truth error or full-period convergence guarantee."
+        },
+        "potential_temperature": {
+          "unit": "K",
+          "coarse_medium": {
+            "unit": "K",
+            "RMSE": 0.015499311664282422,
+            "MAE": 0.007950466553412104,
+            "maximum_absolute_difference": 0.248419417754576,
+            "relative_L1_percent": 0.0027658783658697146
+          },
+          "medium_fine": {
+            "unit": "K",
+            "RMSE": 0.011114032919685475,
+            "MAE": 0.00609389949411384,
+            "maximum_absolute_difference": 0.17416053082723693,
+            "relative_L1_percent": 0.002119984840553324
+          },
+          "successive_difference_decreased": true,
+          "both_pairs_exact": false,
+          "observed_order": 0.47982172712517007,
+          "interpretation": "Observed short-window refinement trend, not an observed truth error or full-period convergence guarantee."
+        },
+        "water_vapor_mixing_ratio": {
+          "unit": "kg/kg",
+          "coarse_medium": {
+            "unit": "kg/kg",
+            "RMSE": 5.32333663426819e-06,
+            "MAE": 2.699260216139341e-06,
+            "maximum_absolute_difference": 0.00014469566312489811,
+            "relative_L1_percent": 0.10110955039974182
+          },
+          "medium_fine": {
+            "unit": "kg/kg",
+            "RMSE": 5.125628971540946e-06,
+            "MAE": 2.6724537429941977e-06,
+            "maximum_absolute_difference": 0.0001702585418984423,
+            "relative_L1_percent": 0.10011818880701287
+          },
+          "successive_difference_decreased": true,
+          "both_pairs_exact": false,
+          "observed_order": 0.054601751344399096,
+          "interpretation": "Observed short-window refinement trend, not an observed truth error or full-period convergence guarantee."
+        },
+        "T2": {
+          "unit": "K",
+          "coarse_medium": {
+            "unit": "K",
+            "RMSE": 0.02350855077633075,
+            "MAE": 0.010479432757734997,
+            "maximum_absolute_difference": 0.80548095703125,
+            "relative_L1_percent": 0.003681843277462511
+          },
+          "medium_fine": {
+            "unit": "K",
+            "RMSE": 0.018516427855013437,
+            "MAE": 0.009324873427323244,
+            "maximum_absolute_difference": 0.8001708984375,
+            "relative_L1_percent": 0.0032762798358306187
+          },
+          "successive_difference_decreased": true,
+          "both_pairs_exact": false,
+          "observed_order": 0.3443798002358848,
+          "interpretation": "Observed short-window refinement trend, not an observed truth error or full-period convergence guarantee."
+        },
+        "PSFC": {
+          "unit": "Pa",
+          "coarse_medium": {
+            "unit": "Pa",
+            "RMSE": 9.688593176649869,
+            "MAE": 9.227099115074932,
+            "maximum_absolute_difference": 17.6484375,
+            "relative_L1_percent": 0.009153518956273473
+          },
+          "medium_fine": {
+            "unit": "Pa",
+            "RMSE": 8.684969913075825,
+            "MAE": 8.261375419108663,
+            "maximum_absolute_difference": 17.4140625,
+            "relative_L1_percent": 0.008196162953956351
+          },
+          "successive_difference_decreased": true,
+          "both_pairs_exact": false,
+          "observed_order": 0.1577663445430132,
+          "interpretation": "Observed short-window refinement trend, not an observed truth error or full-period convergence guarantee."
+        },
+        "east_U10": {
+          "unit": "m/s",
+          "coarse_medium": {
+            "unit": "m/s",
+            "RMSE": 0.02861803170429521,
+            "MAE": 0.017922793181590544,
+            "maximum_absolute_difference": 0.8305936451842846,
+            "relative_L1_percent": 1.615039191030303
+          },
+          "medium_fine": {
+            "unit": "m/s",
+            "RMSE": 0.028183792914791662,
+            "MAE": 0.01663298298234706,
+            "maximum_absolute_difference": 1.2374999002277087,
+            "relative_L1_percent": 1.498935581141579
+          },
+          "successive_difference_decreased": true,
+          "both_pairs_exact": false,
+          "observed_order": 0.02205867002177706,
+          "interpretation": "Observed short-window refinement trend, not an observed truth error or full-period convergence guarantee."
+        },
+        "north_V10": {
+          "unit": "m/s",
+          "coarse_medium": {
+            "unit": "m/s",
+            "RMSE": 0.05232319142761013,
+            "MAE": 0.02106306665297189,
+            "maximum_absolute_difference": 2.07573853349713,
+            "relative_L1_percent": 0.5856087704121969
+          },
+          "medium_fine": {
+            "unit": "m/s",
+            "RMSE": 0.04630734789641456,
+            "MAE": 0.02066904170822394,
+            "maximum_absolute_difference": 2.147611163406366,
+            "relative_L1_percent": 0.5735945819106565
+          },
+          "successive_difference_decreased": true,
+          "both_pairs_exact": false,
+          "observed_order": 0.1762094062870069,
+          "interpretation": "Observed short-window refinement trend, not an observed truth error or full-period convergence guarantee."
+        },
+        "PBLH": {
+          "unit": "m",
+          "coarse_medium": {
+            "unit": "m",
+            "RMSE": 54.25119126847881,
+            "MAE": 7.0247005514826215,
+            "maximum_absolute_difference": 1618.6198425292969,
+            "relative_L1_percent": 0.6569565737434179
+          },
+          "medium_fine": {
+            "unit": "m",
+            "RMSE": 49.14335766420817,
+            "MAE": 6.6793163195905745,
+            "maximum_absolute_difference": 1597.4540824890137,
+            "relative_L1_percent": 0.6238425983749374
+          },
+          "successive_difference_decreased": true,
+          "both_pairs_exact": false,
+          "observed_order": 0.14265838558537428,
+          "interpretation": "Observed short-window refinement trend, not an observed truth error or full-period convergence guarantee."
+        },
+        "RAINNC": {
+          "unit": "mm",
+          "coarse_medium": {
+            "unit": "mm",
+            "RMSE": 0.001111942453382229,
+            "MAE": 7.846960635655811e-05,
+            "maximum_absolute_difference": 0.04868675768375397,
+            "relative_L1_percent": 14.039679946181067
+          },
+          "medium_fine": {
+            "unit": "mm",
+            "RMSE": 0.0006485396112819014,
+            "MAE": 4.363170084773435e-05,
+            "maximum_absolute_difference": 0.026776723563671112,
+            "relative_L1_percent": 7.452393133804174
+          },
+          "successive_difference_decreased": true,
+          "both_pairs_exact": false,
+          "observed_order": 0.7778155271416982,
+          "interpretation": "Observed short-window refinement trend, not an observed truth error or full-period convergence guarantee."
+        },
+        "terrain": {
+          "unit": "m",
+          "coarse_medium": {
+            "unit": "m",
+            "RMSE": 0.0,
+            "MAE": 0.0,
+            "maximum_absolute_difference": 0.0,
+            "relative_L1_percent": 0.0
+          },
+          "medium_fine": {
+            "unit": "m",
+            "RMSE": 0.0,
+            "MAE": 0.0,
+            "maximum_absolute_difference": 0.0,
+            "relative_L1_percent": 0.0
+          },
+          "successive_difference_decreased": null,
+          "both_pairs_exact": true,
+          "observed_order": null,
+          "interpretation": "Observed short-window refinement trend, not an observed truth error or full-period convergence guarantee."
+        }
+      }
+    }
+  },
+  "not_established": [
+    "vertical-grid convergence",
+    "SO2 convergence under each refined weather trajectory",
+    "independent observed forecast accuracy",
+    "full360h convergence"
+  ],
+  "analysis_wall_s": 10.344553148999694
+}

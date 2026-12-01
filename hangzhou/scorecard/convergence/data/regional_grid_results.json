@@ -1,0 +1,406 @@
+{
+  "UTC": "2026-12-01T19:01:19.965546+00:00",
+  "scope": "Regional concentration sensitivity to6/3/1.5km actually-integrated WRF grids; common3h, no background",
+  "handoff_boundary": "Frozen physical source rows, masses and AGL handoff locations; thermal-plume trajectories not recomputed",
+  "weather_time_step_parent_child_s": [
+    9,
+    3
+  ],
+  "regional_sync_s": 60,
+  "CTL": 10,
+  "source_rows_equal": true,
+  "source_release_events": 809,
+  "capacity_control": {
+    "all_numeric_fields_exact": true,
+    "fields": {
+      "flxout_d01_20261124_070000.nc:CONC": {
+        "exact": true,
+        "shape": [
+          3,
+          2,
+          2,
+          15,
+          75,
+          100
+        ]
+      },
+      "flxout_d01_20261124_070000.nc:DRYDEP": {
+        "exact": true,
+        "shape": [
+          3,
+          2,
+          2,
+          75,
+          100
+        ]
+      },
+      "flxout_d01_20261124_070000.nc:WETDEP": {
+        "exact": true,
+        "shape": [
+          3,
+          2,
+          2,
+          75,
+          100
+        ]
+      }
+    }
+  },
+  "native_checks": {
+    "grid6000": [
+      {
+        "file": "flxout_d01_20261124_070000.nc",
+        "frames": 3,
+        "minimum_concentration_ng_m3": 0.0,
+        "finite_nonnegative": true
+      }
+    ],
+    "grid3000": [
+      {
+        "file": "flxout_d01_20261124_070000.nc",
+        "frames": 3,
+        "minimum_concentration_ng_m3": 0.0,
+        "finite_nonnegative": true
+      }
+    ],
+    "grid1500": [
+      {
+        "file": "flxout_d01_20261124_070000.nc",
+        "frames": 3,
+        "minimum_concentration_ng_m3": 0.0,
+        "finite_nonnegative": true
+      }
+    ]
+  },
+  "output_grid_alignment": {
+    "grid6000": {
+      "maximum_latitude_difference_deg": 0.0,
+      "maximum_longitude_difference_deg": 0.0,
+      "maximum_terrain_difference_m": 413.8235778808594
+    },
+    "grid3000": {
+      "maximum_latitude_difference_deg": 0.0,
+      "maximum_longitude_difference_deg": 0.0,
+      "maximum_terrain_difference_m": 0.0
+    },
+    "grid1500": {
+      "maximum_latitude_difference_deg": 0.0,
+      "maximum_longitude_difference_deg": 0.0,
+      "maximum_terrain_difference_m": 281.8790283203125
+    }
+  },
+  "comparisons": {
+    "grid6000__grid3000": {
+      "ground_0_25m": {
+        "RMSE_ug_m3": 0.1688723816420778,
+        "MAE_ug_m3": 0.006231962883134841,
+        "relative_L1_percent": 48.55152195147614,
+        "maximum_absolute_difference_ug_m3": 18.70303955078125,
+        "peak_a_ug_m3": 26.4647578125,
+        "peak_b_ug_m3": 23.6335
+      },
+      "volume_0_10km": {
+        "RMSE_ug_m3": 0.016173646772335914,
+        "MAE_ug_m3": 0.00018476245228954267,
+        "relative_L1_percent": 54.92445541086381,
+        "maximum_absolute_difference_ug_m3": 27.782419921875,
+        "peak_a_ug_m3": 34.740375,
+        "peak_b_ug_m3": 23.6335
+      },
+      "hourly": [
+        {
+          "lead_hour": 1,
+          "ground_0_25m": {
+            "RMSE_ug_m3": 0.2637541386596066,
+            "MAE_ug_m3": 0.006275113852193912,
+            "relative_L1_percent": 83.32253612194563,
+            "maximum_absolute_difference_ug_m3": 18.70303955078125,
+            "peak_a_ug_m3": 26.4647578125,
+            "peak_b_ug_m3": 8.704259765625
+          },
+          "volume_0_10km": {
+            "RMSE_ug_m3": 0.024389251277465992,
+            "MAE_ug_m3": 0.00011483060513265093,
+            "relative_L1_percent": 78.23965327981782,
+            "maximum_absolute_difference_ug_m3": 27.782419921875,
+            "peak_a_ug_m3": 34.740375,
+            "peak_b_ug_m3": 8.704259765625
+          }
+        },
+        {
+          "lead_hour": 2,
+          "ground_0_25m": {
+            "RMSE_ug_m3": 0.07318623205579991,
+            "MAE_ug_m3": 0.004323079825184834,
+            "relative_L1_percent": 38.03955433155196,
+            "maximum_absolute_difference_ug_m3": 3.321130859375,
+            "peak_a_ug_m3": 21.067568359375,
+            "peak_b_ug_m3": 23.6335
+          },
+          "volume_0_10km": {
+            "RMSE_ug_m3": 0.009112114668984357,
+            "MAE_ug_m3": 0.00016781478720501424,
+            "relative_L1_percent": 51.94767974155466,
+            "maximum_absolute_difference_ug_m3": 3.321130859375,
+            "peak_a_ug_m3": 21.067568359375,
+            "peak_b_ug_m3": 23.6335
+          }
+        },
+        {
+          "lead_hour": 3,
+          "ground_0_25m": {
+            "RMSE_ug_m3": 0.1031075827561015,
+            "MAE_ug_m3": 0.008097694972025778,
+            "relative_L1_percent": 41.290525415698035,
+            "maximum_absolute_difference_ug_m3": 4.5707265625,
+            "peak_a_ug_m3": 15.735623046875,
+            "peak_b_ug_m3": 18.305103515625
+          },
+          "volume_0_10km": {
+            "RMSE_ug_m3": 0.010338971812166782,
+            "MAE_ug_m3": 0.0002716419645309627,
+            "relative_L1_percent": 50.3630314723287,
+            "maximum_absolute_difference_ug_m3": 4.5707265625,
+            "peak_a_ug_m3": 15.735623046875,
+            "peak_b_ug_m3": 18.305103515625
+          }
+        }
+      ]
+    },
+    "grid3000__grid1500": {
+      "ground_0_25m": {
+        "RMSE_ug_m3": 0.09383547873408819,
+        "MAE_ug_m3": 0.0043882520126765235,
+        "relative_L1_percent": 34.74793903618137,
+        "maximum_absolute_difference_ug_m3": 6.90470361328125,
+        "peak_a_ug_m3": 23.6335,
+        "peak_b_ug_m3": 21.6350859375
+      },
+      "volume_0_10km": {
+        "RMSE_ug_m3": 0.00842984053286579,
+        "MAE_ug_m3": 0.00012508446537122473,
+        "relative_L1_percent": 37.43296125178596,
+        "maximum_absolute_difference_ug_m3": 6.90470361328125,
+        "peak_a_ug_m3": 23.6335,
+        "peak_b_ug_m3": 21.6350859375
+      },
+      "hourly": [
+        {
+          "lead_hour": 1,
+          "ground_0_25m": {
+            "RMSE_ug_m3": 0.049879503381537724,
+            "MAE_ug_m3": 0.00141726699718258,
+            "relative_L1_percent": 18.904504832352806,
+            "maximum_absolute_difference_ug_m3": 3.74129638671875,
+            "peak_a_ug_m3": 8.704259765625,
+            "peak_b_ug_m3": 10.5849013671875
+          },
+          "volume_0_10km": {
+            "RMSE_ug_m3": 0.003991860263779086,
+            "MAE_ug_m3": 3.539319097028995e-05,
+            "relative_L1_percent": 24.1446222589464,
+            "maximum_absolute_difference_ug_m3": 3.74129638671875,
+            "peak_a_ug_m3": 8.704259765625,
+            "peak_b_ug_m3": 10.5849013671875
+          }
+        },
+        {
+          "lead_hour": 2,
+          "ground_0_25m": {
+            "RMSE_ug_m3": 0.0727190174168074,
+            "MAE_ug_m3": 0.0034910211701939223,
+            "relative_L1_percent": 32.01317908083645,
+            "maximum_absolute_difference_ug_m3": 4.958880859375,
+            "peak_a_ug_m3": 23.6335,
+            "peak_b_ug_m3": 18.674619140625
+          },
+          "volume_0_10km": {
+            "RMSE_ug_m3": 0.006154313325192504,
+            "MAE_ug_m3": 0.00010941168703016747,
+            "relative_L1_percent": 34.10572211527467,
+            "maximum_absolute_difference_ug_m3": 4.958880859375,
+            "peak_a_ug_m3": 23.6335,
+            "peak_b_ug_m3": 18.674619140625
+          }
+        },
+        {
+          "lead_hour": 3,
+          "ground_0_25m": {
+            "RMSE_ug_m3": 0.13652571499945274,
+            "MAE_ug_m3": 0.008256467870653065,
+            "relative_L1_percent": 42.37452851249684,
+            "maximum_absolute_difference_ug_m3": 6.90470361328125,
+            "peak_a_ug_m3": 18.305103515625,
+            "peak_b_ug_m3": 21.6350859375
+          },
+          "volume_0_10km": {
+            "RMSE_ug_m3": 0.012624425268441354,
+            "MAE_ug_m3": 0.00023044851811321676,
+            "relative_L1_percent": 43.06821181936367,
+            "maximum_absolute_difference_ug_m3": 6.90470361328125,
+            "peak_a_ug_m3": 18.305103515625,
+            "peak_b_ug_m3": 21.6350859375
+          }
+        }
+      ]
+    },
+    "grid6000__grid1500": {
+      "ground_0_25m": {
+        "RMSE_ug_m3": 0.21091683700860475,
+        "MAE_ug_m3": 0.008654054664638462,
+        "relative_L1_percent": 68.52627493452141,
+        "maximum_absolute_difference_ug_m3": 20.1396806640625,
+        "peak_a_ug_m3": 26.4647578125,
+        "peak_b_ug_m3": 21.6350859375
+      },
+      "volume_0_10km": {
+        "RMSE_ug_m3": 0.01952771688750517,
+        "MAE_ug_m3": 0.00024372920620494592,
+        "relative_L1_percent": 72.93876105815075,
+        "maximum_absolute_difference_ug_m3": 28.9795712890625,
+        "peak_a_ug_m3": 34.740375,
+        "peak_b_ug_m3": 21.6350859375
+      },
+      "hourly": [
+        {
+          "lead_hour": 1,
+          "ground_0_25m": {
+            "RMSE_ug_m3": 0.29296869787022967,
+            "MAE_ug_m3": 0.007356961782328452,
+            "relative_L1_percent": 98.13233486840741,
+            "maximum_absolute_difference_ug_m3": 20.1396806640625,
+            "peak_a_ug_m3": 26.4647578125,
+            "peak_b_ug_m3": 10.5849013671875
+          },
+          "volume_0_10km": {
+            "RMSE_ug_m3": 0.02642799396488761,
+            "MAE_ug_m3": 0.0001362174090781111,
+            "relative_L1_percent": 92.92515868501879,
+            "maximum_absolute_difference_ug_m3": 28.9795712890625,
+            "peak_a_ug_m3": 34.740375,
+            "peak_b_ug_m3": 10.5849013671875
+          }
+        },
+        {
+          "lead_hour": 2,
+          "ground_0_25m": {
+            "RMSE_ug_m3": 0.0942637926588175,
+            "MAE_ug_m3": 0.00565253136676083,
+            "relative_L1_percent": 51.834546421300495,
+            "maximum_absolute_difference_ug_m3": 3.562118347167969,
+            "peak_a_ug_m3": 21.067568359375,
+            "peak_b_ug_m3": 18.674619140625
+          },
+          "volume_0_10km": {
+            "RMSE_ug_m3": 0.011568803023247492,
+            "MAE_ug_m3": 0.00021605569570382153,
+            "relative_L1_percent": 67.34870578373534,
+            "maximum_absolute_difference_ug_m3": 3.6110620727539064,
+            "peak_a_ug_m3": 21.067568359375,
+            "peak_b_ug_m3": 18.674619140625
+          }
+        },
+        {
+          "lead_hour": 3,
+          "ground_0_25m": {
+            "RMSE_ug_m3": 0.19682839191270302,
+            "MAE_ug_m3": 0.012952670844826106,
+            "relative_L1_percent": 66.47677053016335,
+            "maximum_absolute_difference_ug_m3": 7.900708984375,
+            "peak_a_ug_m3": 15.735623046875,
+            "peak_b_ug_m3": 21.6350859375
+          },
+          "volume_0_10km": {
+            "RMSE_ug_m3": 0.017655568869816333,
+            "MAE_ug_m3": 0.00037891451383290526,
+            "relative_L1_percent": 70.81482092746349,
+            "maximum_absolute_difference_ug_m3": 7.900708984375,
+            "peak_a_ug_m3": 15.735623046875,
+            "peak_b_ug_m3": 21.6350859375
+          }
+        }
+      ]
+    }
+  },
+  "refinement_trend": {
+    "ground_0_25m": {
+      "coarse_medium_RMSE": 0.1688723816420778,
+      "medium_fine_RMSE": 0.09383547873408819,
+      "successive_difference_decreased": true,
+      "observed_order": 0.8477279938928594,
+      "caveat": "Grid changes both resolved meteorology and model terrain; single fixed-seed particle realizations also contain sampling noise."
+    },
+    "volume_0_10km": {
+      "coarse_medium_RMSE": 0.016173646772335914,
+      "medium_fine_RMSE": 0.00842984053286579,
+      "successive_difference_decreased": true,
+      "observed_order": 0.9400677637753497,
+      "caveat": "Grid changes both resolved meteorology and model terrain; single fixed-seed particle realizations also contain sampling noise."
+    }
+  },
+  "budgets": {
+    "grid6000": {
+      "stack": {
+        "nominal_regional_injection_kg": 6.55214799,
+        "airborne_kg": 6.535535994648853,
+        "dry_kg": 0.0166120852473154,
+        "wet_kg": 0.0,
+        "outflow_kg": 0.0,
+        "nominal_residual_kg": -8.989616873122941e-08
+      },
+      "distributed": {
+        "nominal_regional_injection_kg": 697.5692808219178,
+        "airborne_kg": 685.7212004801902,
+        "dry_kg": 11.84809016953039,
+        "wet_kg": 3.523108371879247e-10,
+        "outflow_kg": 0.0,
+        "nominal_residual_kg": -9.82815504357859e-06
+      }
+    },
+    "grid3000": {
+      "stack": {
+        "nominal_regional_injection_kg": 6.55214799,
+        "airborne_kg": 6.530678745050864,
+        "dry_kg": 0.02146933573921267,
+        "wet_kg": 0.0,
+        "outflow_kg": 0.0,
+        "nominal_residual_kg": -9.079007678991502e-08
+      },
+      "distributed": {
+        "nominal_regional_injection_kg": 697.5692808219178,
+        "airborne_kg": 687.2141605539321,
+        "dry_kg": 10.35512888002313,
+        "wet_kg": 2.005960380951325e-07,
+        "outflow_kg": 0.0,
+        "nominal_residual_kg": -8.812633382149215e-06
+      }
+    },
+    "grid1500": {
+      "stack": {
+        "nominal_regional_injection_kg": 6.55214799,
+        "airborne_kg": 6.514807201169788,
+        "dry_kg": 0.03734088080537547,
+        "wet_kg": 0.0,
+        "outflow_kg": 0.0,
+        "nominal_residual_kg": -9.197516348535828e-08
+      },
+      "distributed": {
+        "nominal_regional_injection_kg": 697.5692808219178,
+        "airborne_kg": 682.4812244479698,
+        "dry_kg": 15.08806472778104,
+        "wet_kg": 3.017897223138791e-09,
+        "outflow_kg": 0.0,
+        "nominal_residual_kg": -8.356850912605296e-06
+      }
+    }
+  },
+  "maximum_nominal_mass_residual_kg": 9.82815504357859e-06,
+  "original_1g_nominal_mass_gate_passed": true,
+  "not_established": [
+    "end-to-end thermal-plume grid convergence",
+    "vertical-grid convergence",
+    "full360h convergence",
+    "observation accuracy"
+  ],
+  "analysis_wall_s": 0.1691442810006265
+}

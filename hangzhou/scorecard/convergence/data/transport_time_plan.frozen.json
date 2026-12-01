@@ -1,0 +1,43 @@
+{
+  "created_UTC": "2026-12-01T16:02:23.824815+00:00",
+  "horizon_hours": 13,
+  "adjustment_hours": 10,
+  "reporting_hours": 3,
+  "source_input_sha256": "87d07b657f60c9222edd3041f6cef0faf92588d18c67f7e10ff24a1516cab364",
+  "native_binary_sha256": "5a539336071aa92f0a8f140bb98e428204abe2f220667208f6c436c3c9f9f809",
+  "unchanged": [
+    "all source release rows and masses",
+    "all physical source/handoff coordinates",
+    "fixed serial RNG implementation",
+    "meteorology",
+    "NoahMP4 forcing lineage",
+    "output grid and output averaging",
+    "species and dry/wet deposition",
+    "compiled transport equations"
+  ],
+  "parameters": [
+    {
+      "sync_s": 60,
+      "CTL": 10,
+      "case": "/work/flex08/case-13-768-weighted",
+      "reuse_existing": true
+    },
+    {
+      "sync_s": 30,
+      "CTL": 20
+    },
+    {
+      "sync_s": 15,
+      "CTL": 40
+    }
+  ],
+  "interpretation": "Adaptive integer particle timesteps are refined through the native CTL and synchronization parameters; actual path differences include stochastic sampling. No claim of uniform dt for every particle.",
+  "evaluation": [
+    "finite and nonnegative native fields",
+    "original mass accounting",
+    "hourly 0-25m and full 3D concentration RMSE/relative L1",
+    "airborne/dry/wet/outflow budget changes",
+    "refinement trend compared with retained particle-sampling noise"
+  ],
+  "hardware_limits": "OS/hardware limits only; no custom wall/RAM/disk stop threshold"
+}

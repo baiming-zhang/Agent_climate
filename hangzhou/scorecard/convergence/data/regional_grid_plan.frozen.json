@@ -1,0 +1,43 @@
+{
+  "created_UTC": "2026-12-01T15:34:20.456984+00:00",
+  "scope": "Common3h regional source-only transport; meteorological mesh is varied, thermal-plume handoff boundary held fixed",
+  "physical_horizon_h": 3,
+  "grid_m": [
+    6000,
+    3000,
+    1500
+  ],
+  "meteorological_parent_dt_s": 9,
+  "meteorological_child_dt_s": 3,
+  "native_transport_sync_s": 60,
+  "CTL": 10,
+  "IFINE": 10,
+  "physical_source_rows": 809,
+  "source_rows_sha256": "9cdbddc238eeff3398217add5803ca6eb507b41a9a042d43bbf08dfefd9615cd",
+  "source_AGL_coordinates_masses_counts_unchanged": true,
+  "output_grid": [
+    100,
+    75,
+    15
+  ],
+  "original_met_capacity": [
+    250,
+    190
+  ],
+  "required_finest_met_grid": [
+    300,
+    240
+  ],
+  "private_capacity": [
+    320,
+    260
+  ],
+  "original_model_read_only": true,
+  "no_claim": [
+    "full coupled thermal-plume grid convergence",
+    "full15-day convergence",
+    "vertical-grid convergence",
+    "observed concentration accuracy"
+  ],
+  "resource_limits": "Only OS/hardware limits; no custom stop thresholds"
+}

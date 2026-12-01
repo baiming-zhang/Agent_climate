@@ -1,0 +1,36 @@
+{
+  "all_numeric_fields_exact": true,
+  "fields": {
+    "flxout_d01_20261124_070000.nc:CONC": {
+      "exact": true,
+      "shape": [
+        3,
+        2,
+        2,
+        15,
+        75,
+        100
+      ]
+    },
+    "flxout_d01_20261124_070000.nc:DRYDEP": {
+      "exact": true,
+      "shape": [
+        3,
+        2,
+        2,
+        75,
+        100
+      ]
+    },
+    "flxout_d01_20261124_070000.nc:WETDEP": {
+      "exact": true,
+      "shape": [
+        3,
+        2,
+        2,
+        75,
+        100
+      ]
+    }
+  }
+}

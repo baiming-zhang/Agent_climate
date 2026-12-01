@@ -1,0 +1,57 @@
+[
+  {
+    "name": "grid3000_dt18",
+    "model_hours": 3,
+    "native_s": 1214.425121583
+  },
+  {
+    "name": "grid3000_dt9",
+    "model_hours": 3,
+    "native_s": 2269.566924171
+  },
+  {
+    "name": "grid3000_dt4p5",
+    "model_hours": 3,
+    "native_s": 4417.423305070999
+  },
+  {
+    "name": "grid6000_dt9",
+    "model_hours": 3,
+    "native_s": 643.0766817460008
+  },
+  {
+    "name": "grid1500_dt9",
+    "model_hours": 3,
+    "native_s": 6815.074274966999
+  },
+  {
+    "name": "sync30_ctl20",
+    "model_hours": 13,
+    "native_s": 3387.554333096001
+  },
+  {
+    "name": "sync15_ctl40",
+    "model_hours": 13,
+    "native_s": 5322.886309190999
+  },
+  {
+    "name": "control_original_capacity",
+    "model_hours": 3,
+    "native_s": 122.58261133700034
+  },
+  {
+    "name": "grid3000",
+    "model_hours": 3,
+    "native_s": 125.69209025099917
+  },
+  {
+    "name": "grid6000",
+    "model_hours": 3,
+    "native_s": 129.67455139399863
+  },
+  {
+    "name": "grid1500",
+    "model_hours": 3,
+    "native_s": 94.86941093099813
+  }
+]

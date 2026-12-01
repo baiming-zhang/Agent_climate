@@ -1,0 +1,538 @@
+{
+  "UTC": "2026-12-01T17:39:10.530962+00:00",
+  "scope": "Final regional FLEX time-refinement test:10h adjustment+3h report; fixed plume/handoff/masses/weather, same serial native binary",
+  "new_forecast_steps_in_analysis": 0,
+  "baseline_combined_control_max_abs_ng_m3": 0.0,
+  "cases": {
+    "60s_CTL10": {
+      "native_field_checks": [
+        {
+          "file": "flxout_d01_20261124_070000.nc",
+          "frames": 3,
+          "minimum": 0.0,
+          "maximum": 23760.9921875,
+          "finite_nonnegative": true
+        },
+        {
+          "file": "flxout_d01_20261124_100000.nc",
+          "frames": 3,
+          "minimum": 0.0,
+          "maximum": 27602.56640625,
+          "finite_nonnegative": true
+        },
+        {
+          "file": "flxout_d01_20261124_130000.nc",
+          "frames": 3,
+          "minimum": 0.0,
+          "maximum": 38798.5546875,
+          "finite_nonnegative": true
+        },
+        {
+          "file": "flxout_d01_20261124_160000.nc",
+          "frames": 3,
+          "minimum": 0.0,
+          "maximum": 41764.34765625,
+          "finite_nonnegative": true
+        },
+        {
+          "file": "flxout_d01_20261124_190000.nc",
+          "frames": 1,
+          "minimum": 0.0,
+          "maximum": 36196.296875,
+          "finite_nonnegative": true
+        }
+      ],
+      "budget": {
+        "10": {
+          "stack": {
+            "injected_kg": 22.91772021,
+            "airborne_kg": 19.96973291713402,
+            "dry_kg": 0.4496386986013282,
+            "wet_kg": 0.0,
+            "outflow_kg": 2.498348977902424,
+            "residual_kg": -3.836377757693299e-07
+          },
+          "distributed": {
+            "injected_kg": 2325.2309360730596,
+            "airborne_kg": 1956.268904204227,
+            "dry_kg": 108.2968963481367,
+            "wet_kg": 9.531591057628257e-06,
+            "outflow_kg": 260.6651585132633,
+            "residual_kg": -3.252415854149149e-05
+          }
+        },
+        "13": {
+          "stack": {
+            "injected_kg": 29.85528867,
+            "airborne_kg": 25.1197557909818,
+            "dry_kg": 0.7056190384830112,
+            "wet_kg": 0.0,
+            "outflow_kg": 4.02991435121794,
+            "residual_kg": -5.106827494216759e-07
+          },
+          "distributed": {
+            "injected_kg": 3022.8002168949774,
+            "airborne_kg": 2293.240979658037,
+            "dry_kg": 163.4815996205217,
+            "wet_kg": 9.531591057628257e-06,
+            "outflow_kg": 566.0776720182332,
+            "residual_kg": -4.393340532260481e-05
+          }
+        }
+      }
+    },
+    "30s_CTL20": {
+      "native_field_checks": [
+        {
+          "file": "flxout_d01_20261124_070000.nc",
+          "frames": 3,
+          "minimum": 0.0,
+          "maximum": 24103.26171875,
+          "finite_nonnegative": true
+        },
+        {
+          "file": "flxout_d01_20261124_100000.nc",
+          "frames": 3,
+          "minimum": 0.0,
+          "maximum": 25797.751953125,
+          "finite_nonnegative": true
+        },
+        {
+          "file": "flxout_d01_20261124_130000.nc",
+          "frames": 3,
+          "minimum": 0.0,
+          "maximum": 38299.78125,
+          "finite_nonnegative": true
+        },
+        {
+          "file": "flxout_d01_20261124_160000.nc",
+          "frames": 3,
+          "minimum": 0.0,
+          "maximum": 41440.34765625,
+          "finite_nonnegative": true
+        },
+        {
+          "file": "flxout_d01_20261124_190000.nc",
+          "frames": 1,
+          "minimum": 0.0,
+          "maximum": 36133.3515625,
+          "finite_nonnegative": true
+        }
+      ],
+      "budget": {
+        "10": {
+          "stack": {
+            "injected_kg": 22.91772021,
+            "airborne_kg": 19.91313168845772,
+            "dry_kg": 0.4167244431181419,
+            "wet_kg": 0.0,
+            "outflow_kg": 2.587864464717313,
+            "residual_kg": -3.8629317700156207e-07
+          },
+          "distributed": {
+            "injected_kg": 2325.2309360730596,
+            "airborne_kg": 1959.887597347427,
+            "dry_kg": 101.0190843655253,
+            "wet_kg": 1.0396583480965e-05,
+            "outflow_kg": 264.3242695949194,
+            "residual_kg": -2.5631395601521945e-05
+          }
+        },
+        "13": {
+          "stack": {
+            "injected_kg": 29.85528867,
+            "airborne_kg": 25.05714210050928,
+            "dry_kg": 0.6514165323745892,
+            "wet_kg": 0.0,
+            "outflow_kg": 4.146730551084147,
+            "residual_kg": -5.1396801836745e-07
+          },
+          "distributed": {
+            "injected_kg": 3022.8002168949774,
+            "airborne_kg": 2287.447040766739,
+            "dry_kg": 153.5405267911832,
+            "wet_kg": 1.0396583480965e-05,
+            "outflow_kg": 581.8126734995716,
+            "residual_kg": -3.455909973126836e-05
+          }
+        }
+      }
+    },
+    "15s_CTL40": {
+      "native_field_checks": [
+        {
+          "file": "flxout_d01_20261124_070000.nc",
+          "frames": 3,
+          "minimum": 0.0,
+          "maximum": 24165.697265625,
+          "finite_nonnegative": true
+        },
+        {
+          "file": "flxout_d01_20261124_100000.nc",
+          "frames": 3,
+          "minimum": 0.0,
+          "maximum": 24514.2578125,
+          "finite_nonnegative": true
+        },
+        {
+          "file": "flxout_d01_20261124_130000.nc",
+          "frames": 3,
+          "minimum": 0.0,
+          "maximum": 37301.5703125,
+          "finite_nonnegative": true
+        },
+        {
+          "file": "flxout_d01_20261124_160000.nc",
+          "frames": 3,
+          "minimum": 0.0,
+          "maximum": 42145.5859375,
+          "finite_nonnegative": true
+        },
+        {
+          "file": "flxout_d01_20261124_190000.nc",
+          "frames": 1,
+          "minimum": 0.0,
+          "maximum": 35488.921875,
+          "finite_nonnegative": true
+        }
+      ],
+      "budget": {
+        "10": {
+          "stack": {
+            "injected_kg": 22.91772021,
+            "airborne_kg": 19.86354679686156,
+            "dry_kg": 0.3972271246309816,
+            "wet_kg": 0.0,
+            "outflow_kg": 2.656946678658642,
+            "residual_kg": -3.9015118602492294e-07
+          },
+          "distributed": {
+            "injected_kg": 2325.2309360730596,
+            "airborne_kg": 1958.354626929008,
+            "dry_kg": 98.39179836734718,
+            "wet_kg": 7.36017555985181e-06,
+            "outflow_kg": 268.4845288584297,
+            "residual_kg": -2.544190056141815e-05
+          }
+        },
+        "13": {
+          "stack": {
+            "injected_kg": 29.85528867,
+            "airborne_kg": 24.98954467407702,
+            "dry_kg": 0.6222386109334874,
+            "wet_kg": 0.0,
+            "outflow_kg": 4.243505901351455,
+            "residual_kg": -5.163619611892045e-07
+          },
+          "distributed": {
+            "injected_kg": 3022.8002168949774,
+            "airborne_kg": 2279.996560875758,
+            "dry_kg": 148.2255773879244,
+            "wet_kg": 7.36017555985181e-06,
+            "outflow_kg": 594.5781048581912,
+            "residual_kg": -3.3587071811780334e-05
+          }
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "60s_CTL10__30s_CTL20": {
+      "per_hour": [
+        {
+          "hour": 11,
+          "ground_0_25m": {
+            "RMSE_ug_m3": 0.04714959575981532,
+            "relative_L1_percent": 14.873568752597771,
+            "relative_integral_difference_percent": 4.999350979588169,
+            "peak_a_ug_m3": 14.796874444842338,
+            "peak_b_ug_m3": 13.68881104195118
+          },
+          "volume_0_10km": {
+            "RMSE_ug_m3": 0.003864390202443332,
+            "relative_L1_percent": 9.04899676526381,
+            "relative_integral_difference_percent": 0.1991467675416986,
+            "peak_a_ug_m3": 33.85911366224289,
+            "peak_b_ug_m3": 34.38220988333225
+          }
+        },
+        {
+          "hour": 12,
+          "ground_0_25m": {
+            "RMSE_ug_m3": 0.0518238518080924,
+            "relative_L1_percent": 13.935683965074231,
+            "relative_integral_difference_percent": 5.893332184389813,
+            "peak_a_ug_m3": 38.59855953806639,
+            "peak_b_ug_m3": 37.33137674629688
+          },
+          "volume_0_10km": {
+            "RMSE_ug_m3": 0.0038615610175659946,
+            "relative_L1_percent": 8.676861257026784,
+            "relative_integral_difference_percent": 0.3690089916146877,
+            "peak_a_ug_m3": 41.76585327589512,
+            "peak_b_ug_m3": 41.44157574367523
+          }
+        },
+        {
+          "hour": 13,
+          "ground_0_25m": {
+            "RMSE_ug_m3": 0.05444690545683222,
+            "relative_L1_percent": 13.538627623435461,
+            "relative_integral_difference_percent": 6.616111189671652,
+            "peak_a_ug_m3": 23.40897308444977,
+            "peak_b_ug_m3": 25.00672773987055
+          },
+          "volume_0_10km": {
+            "RMSE_ug_m3": 0.004119275019019669,
+            "relative_L1_percent": 8.416460516794356,
+            "relative_integral_difference_percent": 0.336880530387975,
+            "peak_a_ug_m3": 36.19816039359569,
+            "peak_b_ug_m3": 36.1355259346962
+          }
+        }
+      ],
+      "all_three_hours": {
+        "ground_0_25m": {
+          "RMSE_ug_m3": 0.05122909821044528,
+          "relative_L1_percent": 14.07760316207996,
+          "relative_integral_difference_percent": 5.886224273176656,
+          "peak_a_ug_m3": 38.59855953806639,
+          "peak_b_ug_m3": 37.33137674629688
+        },
+        "volume_0_10km": {
+          "RMSE_ug_m3": 0.003950257030094997,
+          "relative_L1_percent": 8.703336140646783,
+          "relative_integral_difference_percent": 0.3034991729834936,
+          "peak_a_ug_m3": 41.76585327589512,
+          "peak_b_ug_m3": 41.44157574367523
+        }
+      }
+    },
+    "30s_CTL20__15s_CTL40": {
+      "per_hour": [
+        {
+          "hour": 11,
+          "ground_0_25m": {
+            "RMSE_ug_m3": 0.04350910524408456,
+            "relative_L1_percent": 14.27535144201725,
+            "relative_integral_difference_percent": 5.0884530131140835,
+            "peak_a_ug_m3": 13.68881104195118,
+            "peak_b_ug_m3": 14.491746303796768
+          },
+          "volume_0_10km": {
+            "RMSE_ug_m3": 0.0034543726660378423,
+            "relative_L1_percent": 8.107963943967137,
+            "relative_integral_difference_percent": 0.28659024286295587,
+            "peak_a_ug_m3": 34.38220988333225,
+            "peak_b_ug_m3": 34.40822968661785
+          }
+        },
+        {
+          "hour": 12,
+          "ground_0_25m": {
+            "RMSE_ug_m3": 0.040064622623012254,
+            "relative_L1_percent": 12.985896832973228,
+            "relative_integral_difference_percent": 5.158397877386203,
+            "peak_a_ug_m3": 37.33137674629688,
+            "peak_b_ug_m3": 36.69453479063511
+          },
+          "volume_0_10km": {
+            "RMSE_ug_m3": 0.0031449440118497657,
+            "relative_L1_percent": 7.8438603403941585,
+            "relative_integral_difference_percent": 0.3868809331640895,
+            "peak_a_ug_m3": 41.44157574367523,
+            "peak_b_ug_m3": 42.14695552146435
+          }
+        },
+        {
+          "hour": 13,
+          "ground_0_25m": {
+            "RMSE_ug_m3": 0.059855124992598964,
+            "relative_L1_percent": 12.789318637163424,
+            "relative_integral_difference_percent": 4.716120159331538,
+            "peak_a_ug_m3": 25.00672773987055,
+            "peak_b_ug_m3": 22.473462811231613
+          },
+          "volume_0_10km": {
+            "RMSE_ug_m3": 0.004109869296686354,
+            "relative_L1_percent": 7.861852591589044,
+            "relative_integral_difference_percent": 0.4523580711659759,
+            "peak_a_ug_m3": 36.1355259346962,
+            "peak_b_ug_m3": 35.49088984715939
+          }
+        }
+      ],
+      "all_three_hours": {
+        "ground_0_25m": {
+          "RMSE_ug_m3": 0.048582754872296185,
+          "relative_L1_percent": 13.310425773067417,
+          "relative_integral_difference_percent": 4.971777043335928,
+          "peak_a_ug_m3": 37.33137674629688,
+          "peak_b_ug_m3": 36.69453479063511
+        },
+        "volume_0_10km": {
+          "RMSE_ug_m3": 0.00359232464148144,
+          "relative_L1_percent": 7.934478669977512,
+          "relative_integral_difference_percent": 0.37803627591290084,
+          "peak_a_ug_m3": 41.44157574367523,
+          "peak_b_ug_m3": 42.14695552146435
+        }
+      }
+    },
+    "60s_CTL10__15s_CTL40": {
+      "per_hour": [
+        {
+          "hour": 11,
+          "ground_0_25m": {
+            "RMSE_ug_m3": 0.04644720289323553,
+            "relative_L1_percent": 16.79832979781214,
+            "relative_integral_difference_percent": 10.342193618259255,
+            "peak_a_ug_m3": 14.796874444842338,
+            "peak_b_ug_m3": 14.491746303796768
+          },
+          "volume_0_10km": {
+            "RMSE_ug_m3": 0.004179700863525735,
+            "relative_L1_percent": 9.9359186290984,
+            "relative_integral_difference_percent": 0.486307745609406,
+            "peak_a_ug_m3": 33.85911366224289,
+            "peak_b_ug_m3": 34.40822968661785
+          }
+        },
+        {
+          "hour": 12,
+          "ground_0_25m": {
+            "RMSE_ug_m3": 0.0662613722977666,
+            "relative_L1_percent": 17.750300626296724,
+            "relative_integral_difference_percent": 11.355731584082898,
+            "peak_a_ug_m3": 38.59855953806639,
+            "peak_b_ug_m3": 36.69453479063511
+          },
+          "volume_0_10km": {
+            "RMSE_ug_m3": 0.004729830315538533,
+            "relative_L1_percent": 9.730268277018373,
+            "relative_integral_difference_percent": 0.7573175502089955,
+            "peak_a_ug_m3": 41.76585327589512,
+            "peak_b_ug_m3": 42.14695552146435
+          }
+        },
+        {
+          "hour": 13,
+          "ground_0_25m": {
+            "RMSE_ug_m3": 0.06436918166543382,
+            "relative_L1_percent": 17.215237100761694,
+            "relative_integral_difference_percent": 11.644255102583084,
+            "peak_a_ug_m3": 23.40897308444977,
+            "peak_b_ug_m3": 22.473462811231613
+          },
+          "volume_0_10km": {
+            "RMSE_ug_m3": 0.0046613644487994935,
+            "relative_L1_percent": 9.633094493539613,
+            "relative_integral_difference_percent": 0.7907625078233476,
+            "peak_a_ug_m3": 36.19816039359569,
+            "peak_b_ug_m3": 35.49088984715939
+          }
+        }
+      ],
+      "all_three_hours": {
+        "ground_0_25m": {
+          "RMSE_ug_m3": 0.059697302182667736,
+          "relative_L1_percent": 17.256892232684496,
+          "relative_integral_difference_percent": 11.150651263645647,
+          "peak_a_ug_m3": 38.59855953806639,
+          "peak_b_ug_m3": 36.69453479063511
+        },
+        "volume_0_10km": {
+          "RMSE_ug_m3": 0.004530250642325687,
+          "relative_L1_percent": 9.761518635006777,
+          "relative_integral_difference_percent": 0.6826827858673676,
+          "peak_a_ug_m3": 41.76585327589512,
+          "peak_b_ug_m3": 42.14695552146435
+        }
+      }
+    }
+  },
+  "refinement_trend": {
+    "ground_0_25m": {
+      "coarse_medium_RMSE": 0.05122909821044528,
+      "medium_fine_RMSE": 0.048582754872296185,
+      "difference_ratio": 1.0544708373394063,
+      "apparent_order": 0.07651919621496178,
+      "successive_difference_decreased": true,
+      "caveat": "Single fixed-seed realizations; changing time discretization changes the sequence of sampled stochastic increments. No deterministic Richardson-error claim."
+    },
+    "volume_0_10km": {
+      "coarse_medium_RMSE": 0.003950257030094997,
+      "medium_fine_RMSE": 0.00359232464148144,
+      "difference_ratio": 1.0996380963124617,
+      "apparent_order": 0.13702879414702665,
+      "successive_difference_decreased": true,
+      "caveat": "Single fixed-seed realizations; changing time discretization changes the sequence of sampled stochastic increments. No deterministic Richardson-error claim."
+    }
+  },
+  "maximum_mass_residual_kg": 4.393340532260481e-05,
+  "original_1g_mass_gate_passed": true,
+  "particle_noise_reference": {
+    "11": {
+      "volume_3D": {
+        "relative_L1": 0.09371106635425591,
+        "integral_a": 1907486024063354.8,
+        "integral_b": 1907061705793209.2,
+        "relative_integral_difference": 0.00022249844819206423,
+        "peak_a_ng_m3": 34145.91511595249,
+        "peak_b_ng_m3": 33859.11366224289,
+        "relative_peak_difference": 0.008470435953242967
+      },
+      "area_0_25m": {
+        "relative_L1": 0.14857121606142853,
+        "integral_a": 7996609195539.071,
+        "integral_b": 7852581970632.941,
+        "relative_integral_difference": 0.018341384457336758,
+        "peak_a_ng_m3": 14820.26266348362,
+        "peak_b_ng_m3": 14796.874444842339,
+        "relative_peak_difference": 0.001580618848153667
+      }
+    },
+    "12": {
+      "volume_3D": {
+        "relative_L1": 0.09213769578865366,
+        "integral_a": 1960861063215650.5,
+        "integral_b": 1962361566347140.8,
+        "relative_integral_difference": 0.000764641520310336,
+        "peak_a_ng_m3": 40731.72792685032,
+        "peak_b_ng_m3": 41765.85327589512,
+        "relative_peak_difference": 0.024760067565568887
+      },
+      "area_0_25m": {
+        "relative_L1": 0.1377541520265169,
+        "integral_a": 8118813992215.135,
+        "integral_b": 8174113160858.104,
+        "relative_integral_difference": 0.00676515819572573,
+        "peak_a_ng_m3": 37445.823371589184,
+        "peak_b_ng_m3": 38598.55953806639,
+        "relative_peak_difference": 0.029864745738512867
+      }
+    },
+    "13": {
+      "volume_3D": {
+        "relative_L1": 0.0911839194780844,
+        "integral_a": 2118643966469750.2,
+        "integral_b": 2119962650347808.2,
+        "relative_integral_difference": 0.0006220316560018887,
+        "peak_a_ng_m3": 35402.311067819595,
+        "peak_b_ng_m3": 36198.160393595695,
+        "relative_peak_difference": 0.021985905281443657
+      },
+      "area_0_25m": {
+        "relative_L1": 0.14499608123723978,
+        "integral_a": 9690116415979.053,
+        "integral_b": 9608312975309.354,
+        "relative_integral_difference": 0.008513819322904128,
+        "peak_a_ng_m3": 26618.710618793964,
+        "peak_b_ng_m3": 23408.973084449768,
+        "relative_peak_difference": 0.13711569160957246
+      }
+    }
+  },
+  "interpretation": "These are numerical differences against finer native runs, not observed concentration errors. Deterministic convergence is not established by a single stochastic realization.",
+  "analysis_wall_s": 1.0187863549999747
+}
