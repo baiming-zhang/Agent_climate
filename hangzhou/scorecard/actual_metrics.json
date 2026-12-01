@@ -2899,8 +2899,8 @@
     {
       "id": "linear_error",
       "unit": "relative error-reduction points",
-      "formula": "S_k=100(1-E_k/E_{k,0})",
-      "meaning": "User-specified anchors: initial error is 0 and zero error is 100. Requires the same reference and support. A missing or zero initial error has no defined proportional scale."
+      "formula": "S_k=\\max(0,100-40E_k/E_{k,first})",
+      "meaning": "Each metric uses its first available error as60 and zero error as100. Errors larger than the baseline score below60; unavailable assessments score0."
     }
   ],
   "sources": {
@@ -3026,7 +3026,7 @@
     }
   },
   "notes": [
-    "Relative scores use initial-error anchors; unassessed dimensions count as zero by user convention.",
+    "First available error maps to60, zero error to100, and unavailable evaluations to0. Six dimensions have equal weight.",
     "Different units and test scopes are not combined.",
     "An unavailable observation error remains unassessed, not zero.",
     "Grid and time-step convergence remain unassessed.",
@@ -3034,94 +3034,103 @@
   ],
   "no_arbitrary_rating": true,
   "aggregate_available": true,
-  "linear_error_policy": {
-    "formula": "S=100(1-E/E_0)",
-    "zero_anchor": "Initial error under the same reference and support",
-    "full_anchor": "Zero error for that metric, not universal physical correctness",
-    "clip_negative": false,
-    "zero_initial_error": "Undefined scale; do not invent a denominator floor",
-    "aggregate": "Equal-weight mean over the same six dimensions; unassessed scores count as zero",
-    "fixed_metric_ids": [
-      "ambient",
-      "plume",
-      "exposure",
-      "mass",
-      "grid",
-      "time"
-    ],
-    "weights": {
-      "ambient": 1,
-      "plume": 1,
-      "exposure": 1,
-      "mass": 1,
-      "grid": 1,
-      "time": 1
-    },
-    "aggregate_value": 0.0,
-    "aggregate_reason": "User-defined convention: unassessed scores count as zero. Physical measurements remain nullable.",
-    "unassessed_score": 0
-  },
   "error_dimensions": [
     {
-      "id": "ambient",
-      "label": "Ambient concentration accuracy",
-      "unit": "µg/m³",
-      "record_id": "M3.observed"
-    },
-    {
-      "id": "plume",
-      "label": "Observed plume-height error",
-      "unit": "m",
-      "record_id": "M4.plume_truth"
-    },
-    {
-      "id": "exposure",
-      "label": "Observed ground-peak error",
-      "unit": "µg/m³",
-      "record_id": "M5.peak_truth"
+      "id": "source",
+      "label": "Source inventory error",
+      "unit": "fraction",
+      "record_id": "source_fraction",
+      "transform": "absolute_relative_to_100",
+      "first_version": "03",
+      "first_error": 0.993185897061963
     },
     {
       "id": "mass",
-      "label": "Mass closure residual",
-      "unit": "kg",
-      "record_id": "M6.closure"
+      "label": "Relative mass closure",
+      "unit": "fraction",
+      "record_id": "M6.relative",
+      "first_version": "01",
+      "first_error": 1.711800045566442e-11
+    },
+    {
+      "id": "ground",
+      "label": "Ground sampling L1",
+      "unit": "%",
+      "record_id": "M7.ground",
+      "eligible_versions": [
+        "08",
+        "09",
+        "Final"
+      ],
+      "first_version": "08",
+      "first_error": 73.40867597696152
+    },
+    {
+      "id": "volume",
+      "label": "3D sampling L1",
+      "unit": "%",
+      "record_id": "M7.3D",
+      "eligible_versions": [
+        "08",
+        "09",
+        "Final"
+      ],
+      "first_version": "08",
+      "first_error": 47.398085506829695
     },
     {
       "id": "grid",
       "label": "Grid-reference error",
       "unit": "µg/m³",
-      "record_id": null
+      "record_id": null,
+      "first_version": null,
+      "first_error": null
     },
     {
       "id": "time",
       "label": "Time-step reference error",
       "unit": "µg/m³",
-      "record_id": null
+      "record_id": null,
+      "first_version": null,
+      "first_error": null
     }
   ],
+  "linear_error_policy": {
+    "formula": "S=max(0,100-40*E/E_first)",
+    "first_assessed_score": 60,
+    "perfect_score": 100,
+    "unassessed_score": 0,
+    "first_anchor": "First available error for the same metric definition",
+    "full_anchor": "Zero error for that metric",
+    "clip_negative": true,
+    "fixed_metric_ids": [
+      "source",
+      "mass",
+      "ground",
+      "volume",
+      "grid",
+      "time"
+    ],
+    "weights": {
+      "source": 1,
+      "mass": 1,
+      "ground": 1,
+      "volume": 1,
+      "grid": 1,
+      "time": 1
+    },
+    "aggregate": "Equal-weight mean over six fixed dimensions",
+    "aggregate_value": 47.33266767623834,
+    "scope_note": "Sampling scores describe paired numerical sensitivity, not observation accuracy. Ground L1 uses the same hourly-maximum statistic from version08 onward; version05 all-hour L1 remains a separate raw record."
+  },
   "relative_scores": [
     {
       "version": "00",
       "dimensions": [
         {
-          "id": "ambient",
-          "initial_error": null,
-          "current_error": null,
-          "score": 0,
-          "assessed": false,
-          "score_source": "unassessed_zero_convention"
-        },
-        {
-          "id": "plume",
-          "initial_error": null,
-          "current_error": null,
-          "score": 0,
-          "assessed": false,
-          "score_source": "unassessed_zero_convention"
-        },
-        {
-          "id": "exposure",
-          "initial_error": null,
+          "id": "source",
+          "first_version": "03",
+          "initial_error": 0.993185897061963,
           "current_error": null,
           "score": 0,
           "assessed": false,
@@ -3129,7 +3138,26 @@
         },
         {
           "id": "mass",
-          "initial_error": null,
+          "first_version": "01",
+          "initial_error": 1.711800045566442e-11,
+          "current_error": null,
+          "score": 0,
+          "assessed": false,
+          "score_source": "unassessed_zero_convention"
+        },
+        {
+          "id": "ground",
+          "first_version": "08",
+          "initial_error": 73.40867597696152,
+          "current_error": null,
+          "score": 0,
+          "assessed": false,
+          "score_source": "unassessed_zero_convention"
+        },
+        {
+          "id": "volume",
+          "first_version": "08",
+          "initial_error": 47.398085506829695,
           "current_error": null,
           "score": 0,
           "assessed": false,
@@ -3137,6 +3165,7 @@
         },
         {
           "id": "grid",
+          "first_version": null,
           "initial_error": null,
           "current_error": null,
           "score": 0,
@@ -3145,6 +3174,7 @@
         },
         {
           "id": "time",
+          "first_version": null,
           "initial_error": null,
           "current_error": null,
           "score": 0,
@@ -3159,24 +3189,9 @@
       "version": "01",
       "dimensions": [
         {
-          "id": "ambient",
-          "initial_error": null,
-          "current_error": null,
-          "score": 0,
-          "assessed": false,
-          "score_source": "unassessed_zero_convention"
-        },
-        {
-          "id": "plume",
-          "initial_error": null,
-          "current_error": null,
-          "score": 0,
-          "assessed": false,
-          "score_source": "unassessed_zero_convention"
-        },
-        {
-          "id": "exposure",
-          "initial_error": null,
+          "id": "source",
+          "first_version": "03",
+          "initial_error": 0.993185897061963,
           "current_error": null,
           "score": 0,
           "assessed": false,
@@ -3184,7 +3199,26 @@
         },
         {
           "id": "mass",
-          "initial_error": null,
+          "first_version": "01",
+          "initial_error": 1.711800045566442e-11,
+          "current_error": 1.711800045566442e-11,
+          "score": 60.0,
+          "assessed": true,
+          "score_source": "first_available_error_mapping"
+        },
+        {
+          "id": "ground",
+          "first_version": "08",
+          "initial_error": 73.40867597696152,
+          "current_error": null,
+          "score": 0,
+          "assessed": false,
+          "score_source": "unassessed_zero_convention"
+        },
+        {
+          "id": "volume",
+          "first_version": "08",
+          "initial_error": 47.398085506829695,
           "current_error": null,
           "score": 0,
           "assessed": false,
@@ -3192,6 +3226,7 @@
         },
         {
           "id": "grid",
+          "first_version": null,
           "initial_error": null,
           "current_error": null,
           "score": 0,
@@ -3200,6 +3235,7 @@
         },
         {
           "id": "time",
+          "first_version": null,
           "initial_error": null,
           "current_error": null,
           "score": 0,
@@ -3207,31 +3243,16 @@
           "score_source": "unassessed_zero_convention"
         }
       ],
-      "total": 0.0,
-      "assessed_count": 0
+      "total": 10.0,
+      "assessed_count": 1
     },
     {
       "version": "02",
       "dimensions": [
         {
-          "id": "ambient",
-          "initial_error": null,
-          "current_error": null,
-          "score": 0,
-          "assessed": false,
-          "score_source": "unassessed_zero_convention"
-        },
-        {
-          "id": "plume",
-          "initial_error": null,
-          "current_error": null,
-          "score": 0,
-          "assessed": false,
-          "score_source": "unassessed_zero_convention"
-        },
-        {
-          "id": "exposure",
-          "initial_error": null,
+          "id": "source",
+          "first_version": "03",
+          "initial_error": 0.993185897061963,
           "current_error": null,
           "score": 0,
           "assessed": false,
@@ -3239,14 +3260,34 @@
         },
         {
           "id": "mass",
-          "initial_error": null,
-          "current_error": 1.22450728668e-07,
+          "first_version": "01",
+          "initial_error": 1.711800045566442e-11,
+          "current_error": null,
+          "score": 0,
+          "assessed": false,
+          "score_source": "unassessed_zero_convention"
+        },
+        {
+          "id": "ground",
+          "first_version": "08",
+          "initial_error": 73.40867597696152,
+          "current_error": null,
+          "score": 0,
+          "assessed": false,
+          "score_source": "unassessed_zero_convention"
+        },
+        {
+          "id": "volume",
+          "first_version": "08",
+          "initial_error": 47.398085506829695,
+          "current_error": null,
           "score": 0,
           "assessed": false,
           "score_source": "unassessed_zero_convention"
         },
         {
           "id": "grid",
+          "first_version": null,
           "initial_error": null,
           "current_error": null,
           "score": 0,
@@ -3255,6 +3296,7 @@
         },
         {
           "id": "time",
+          "first_version": null,
           "initial_error": null,
           "current_error": null,
           "score": 0,
@@ -3269,39 +3311,44 @@
       "version": "03",
       "dimensions": [
         {
-          "id": "ambient",
-          "initial_error": null,
-          "current_error": null,
-          "score": 0,
-          "assessed": false,
-          "score_source": "unassessed_zero_convention"
-        },
-        {
-          "id": "plume",
-          "initial_error": null,
-          "current_error": null,
-          "score": 0,
-          "assessed": false,
-          "score_source": "unassessed_zero_convention"
-        },
-        {
-          "id": "exposure",
-          "initial_error": null,
-          "current_error": null,
-          "score": 0,
-          "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "id": "source",
+          "first_version": "03",
+          "initial_error": 0.993185897061963,
+          "current_error": 0.993185897061963,
+          "score": 60.0,
+          "assessed": true,
+          "score_source": "first_available_error_mapping"
         },
         {
           "id": "mass",
-          "initial_error": null,
-          "current_error": 8.3706197529e-10,
+          "first_version": "01",
+          "initial_error": 1.711800045566442e-11,
+          "current_error": null,
+          "score": 0,
+          "assessed": false,
+          "score_source": "unassessed_zero_convention"
+        },
+        {
+          "id": "ground",
+          "first_version": "08",
+          "initial_error": 73.40867597696152,
+          "current_error": null,
+          "score": 0,
+          "assessed": false,
+          "score_source": "unassessed_zero_convention"
+        },
+        {
+          "id": "volume",
+          "first_version": "08",
+          "initial_error": 47.398085506829695,
+          "current_error": null,
           "score": 0,
           "assessed": false,
           "score_source": "unassessed_zero_convention"
         },
         {
           "id": "grid",
+          "first_version": null,
           "initial_error": null,
           "current_error": null,
           "score": 0,
@@ -3310,6 +3357,7 @@
         },
         {
           "id": "time",
+          "first_version": null,
           "initial_error": null,
           "current_error": null,
           "score": 0,
@@ -3317,46 +3365,51 @@
           "score_source": "unassessed_zero_convention"
         }
       ],
-      "total": 0.0,
-      "assessed_count": 0
+      "total": 10.0,
+      "assessed_count": 1
     },
     {
       "version": "04",
       "dimensions": [
         {
-          "id": "ambient",
-          "initial_error": null,
-          "current_error": null,
-          "score": 0,
-          "assessed": false,
-          "score_source": "unassessed_zero_convention"
-        },
-        {
-          "id": "plume",
-          "initial_error": null,
-          "current_error": null,
-          "score": 0,
-          "assessed": false,
-          "score_source": "unassessed_zero_convention"
-        },
-        {
-          "id": "exposure",
-          "initial_error": null,
-          "current_error": null,
-          "score": 0,
-          "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "id": "source",
+          "first_version": "03",
+          "initial_error": 0.993185897061963,
+          "current_error": 2.2226664952995634e-13,
+          "score": 99.99999999999105,
+          "assessed": true,
+          "score_source": "first_available_error_mapping"
         },
         {
           "id": "mass",
-          "initial_error": null,
-          "current_error": 2.64471964329e-07,
+          "first_version": "01",
+          "initial_error": 1.711800045566442e-11,
+          "current_error": null,
+          "score": 0,
+          "assessed": false,
+          "score_source": "unassessed_zero_convention"
+        },
+        {
+          "id": "ground",
+          "first_version": "08",
+          "initial_error": 73.40867597696152,
+          "current_error": null,
+          "score": 0,
+          "assessed": false,
+          "score_source": "unassessed_zero_convention"
+        },
+        {
+          "id": "volume",
+          "first_version": "08",
+          "initial_error": 47.398085506829695,
+          "current_error": null,
           "score": 0,
           "assessed": false,
           "score_source": "unassessed_zero_convention"
         },
         {
           "id": "grid",
+          "first_version": null,
           "initial_error": null,
           "current_error": null,
           "score": 0,
@@ -3365,6 +3418,7 @@
         },
         {
           "id": "time",
+          "first_version": null,
           "initial_error": null,
           "current_error": null,
           "score": 0,
@@ -3372,31 +3426,16 @@
           "score_source": "unassessed_zero_convention"
         }
       ],
-      "total": 0.0,
-      "assessed_count": 0
+      "total": 16.666666666665176,
+      "assessed_count": 1
     },
     {
       "version": "05",
       "dimensions": [
         {
-          "id": "ambient",
-          "initial_error": null,
-          "current_error": null,
-          "score": 0,
-          "assessed": false,
-          "score_source": "unassessed_zero_convention"
-        },
-        {
-          "id": "plume",
-          "initial_error": null,
-          "current_error": null,
-          "score": 0,
-          "assessed": false,
-          "score_source": "unassessed_zero_convention"
-        },
-        {
-          "id": "exposure",
-          "initial_error": null,
+          "id": "source",
+          "first_version": "03",
+          "initial_error": 0.993185897061963,
           "current_error": null,
           "score": 0,
           "assessed": false,
@@ -3404,14 +3443,34 @@
         },
         {
           "id": "mass",
-          "initial_error": null,
-          "current_error": 5.60952685191296e-07,
+          "first_version": "01",
+          "initial_error": 1.711800045566442e-11,
+          "current_error": null,
+          "score": 0,
+          "assessed": false,
+          "score_source": "unassessed_zero_convention"
+        },
+        {
+          "id": "ground",
+          "first_version": "08",
+          "initial_error": 73.40867597696152,
+          "current_error": null,
+          "score": 0,
+          "assessed": false,
+          "score_source": "unassessed_zero_convention"
+        },
+        {
+          "id": "volume",
+          "first_version": "08",
+          "initial_error": 47.398085506829695,
+          "current_error": null,
           "score": 0,
           "assessed": false,
           "score_source": "unassessed_zero_convention"
         },
         {
           "id": "grid",
+          "first_version": null,
           "initial_error": null,
           "current_error": null,
           "score": 0,
@@ -3420,6 +3479,7 @@
         },
         {
           "id": "time",
+          "first_version": null,
           "initial_error": null,
           "current_error": null,
           "score": 0,
@@ -3434,24 +3494,9 @@
       "version": "06",
       "dimensions": [
         {
-          "id": "ambient",
-          "initial_error": null,
-          "current_error": null,
-          "score": 0,
-          "assessed": false,
-          "score_source": "unassessed_zero_convention"
-        },
-        {
-          "id": "plume",
-          "initial_error": null,
-          "current_error": null,
-          "score": 0,
-          "assessed": false,
-          "score_source": "unassessed_zero_convention"
-        },
-        {
-          "id": "exposure",
-          "initial_error": null,
+          "id": "source",
+          "first_version": "03",
+          "initial_error": 0.993185897061963,
           "current_error": null,
           "score": 0,
           "assessed": false,
@@ -3459,7 +3504,26 @@
         },
         {
           "id": "mass",
-          "initial_error": null,
+          "first_version": "01",
+          "initial_error": 1.711800045566442e-11,
+          "current_error": null,
+          "score": 0,
+          "assessed": false,
+          "score_source": "unassessed_zero_convention"
+        },
+        {
+          "id": "ground",
+          "first_version": "08",
+          "initial_error": 73.40867597696152,
+          "current_error": null,
+          "score": 0,
+          "assessed": false,
+          "score_source": "unassessed_zero_convention"
+        },
+        {
+          "id": "volume",
+          "first_version": "08",
+          "initial_error": 47.398085506829695,
           "current_error": null,
           "score": 0,
           "assessed": false,
@@ -3467,6 +3531,7 @@
         },
         {
           "id": "grid",
+          "first_version": null,
           "initial_error": null,
           "current_error": null,
           "score": 0,
@@ -3475,6 +3540,7 @@
         },
         {
           "id": "time",
+          "first_version": null,
           "initial_error": null,
           "current_error": null,
           "score": 0,
@@ -3489,24 +3555,9 @@
       "version": "07",
       "dimensions": [
         {
-          "id": "ambient",
-          "initial_error": null,
-          "current_error": null,
-          "score": 0,
-          "assessed": false,
-          "score_source": "unassessed_zero_convention"
-        },
-        {
-          "id": "plume",
-          "initial_error": null,
-          "current_error": null,
-          "score": 0,
-          "assessed": false,
-          "score_source": "unassessed_zero_convention"
-        },
-        {
-          "id": "exposure",
-          "initial_error": null,
+          "id": "source",
+          "first_version": "03",
+          "initial_error": 0.993185897061963,
           "current_error": null,
           "score": 0,
           "assessed": false,
@@ -3514,14 +3565,34 @@
         },
         {
           "id": "mass",
-          "initial_error": null,
-          "current_error": 2.115484676323831e-09,
+          "first_version": "01",
+          "initial_error": 1.711800045566442e-11,
+          "current_error": null,
+          "score": 0,
+          "assessed": false,
+          "score_source": "unassessed_zero_convention"
+        },
+        {
+          "id": "ground",
+          "first_version": "08",
+          "initial_error": 73.40867597696152,
+          "current_error": null,
+          "score": 0,
+          "assessed": false,
+          "score_source": "unassessed_zero_convention"
+        },
+        {
+          "id": "volume",
+          "first_version": "08",
+          "initial_error": 47.398085506829695,
+          "current_error": null,
           "score": 0,
           "assessed": false,
           "score_source": "unassessed_zero_convention"
         },
         {
           "id": "grid",
+          "first_version": null,
           "initial_error": null,
           "current_error": null,
           "score": 0,
@@ -3530,6 +3601,7 @@
         },
         {
           "id": "time",
+          "first_version": null,
           "initial_error": null,
           "current_error": null,
           "score": 0,
@@ -3544,24 +3616,9 @@
       "version": "08",
       "dimensions": [
         {
-          "id": "ambient",
-          "initial_error": null,
-          "current_error": null,
-          "score": 0,
-          "assessed": false,
-          "score_source": "unassessed_zero_convention"
-        },
-        {
-          "id": "plume",
-          "initial_error": null,
-          "current_error": null,
-          "score": 0,
-          "assessed": false,
-          "score_source": "unassessed_zero_convention"
-        },
-        {
-          "id": "exposure",
-          "initial_error": null,
+          "id": "source",
+          "first_version": "03",
+          "initial_error": 0.993185897061963,
           "current_error": null,
           "score": 0,
           "assessed": false,
@@ -3569,14 +3626,34 @@
         },
         {
           "id": "mass",
-          "initial_error": null,
+          "first_version": "01",
+          "initial_error": 1.711800045566442e-11,
           "current_error": null,
           "score": 0,
           "assessed": false,
           "score_source": "unassessed_zero_convention"
         },
         {
+          "id": "ground",
+          "first_version": "08",
+          "initial_error": 73.40867597696152,
+          "current_error": 73.40867597696152,
+          "score": 60.0,
+          "assessed": true,
+          "score_source": "first_available_error_mapping"
+        },
+        {
+          "id": "volume",
+          "first_version": "08",
+          "initial_error": 47.398085506829695,
+          "current_error": 47.398085506829695,
+          "score": 60.0,
+          "assessed": true,
+          "score_source": "first_available_error_mapping"
+        },
+        {
           "id": "grid",
+          "first_version": null,
           "initial_error": null,
           "current_error": null,
           "score": 0,
@@ -3585,6 +3662,7 @@
         },
         {
           "id": "time",
+          "first_version": null,
           "initial_error": null,
           "current_error": null,
           "score": 0,
@@ -3592,31 +3670,16 @@
           "score_source": "unassessed_zero_convention"
         }
       ],
-      "total": 0.0,
-      "assessed_count": 0
+      "total": 20.0,
+      "assessed_count": 2
     },
     {
       "version": "09",
       "dimensions": [
         {
-          "id": "ambient",
-          "initial_error": null,
-          "current_error": null,
-          "score": 0,
-          "assessed": false,
-          "score_source": "unassessed_zero_convention"
-        },
-        {
-          "id": "plume",
-          "initial_error": null,
-          "current_error": null,
-          "score": 0,
-          "assessed": false,
-          "score_source": "unassessed_zero_convention"
-        },
-        {
-          "id": "exposure",
-          "initial_error": null,
+          "id": "source",
+          "first_version": "03",
+          "initial_error": 0.993185897061963,
           "current_error": null,
           "score": 0,
           "assessed": false,
@@ -3624,14 +3687,34 @@
         },
         {
           "id": "mass",
-          "initial_error": null,
-          "current_error": 7.238255102492985e-05,
+          "first_version": "01",
+          "initial_error": 1.711800045566442e-11,
+          "current_error": null,
           "score": 0,
           "assessed": false,
           "score_source": "unassessed_zero_convention"
         },
         {
+          "id": "ground",
+          "first_version": "08",
+          "initial_error": 73.40867597696152,
+          "current_error": 14.857121606142854,
+          "score": 91.90443287068379,
+          "assessed": true,
+          "score_source": "first_available_error_mapping"
+        },
+        {
+          "id": "volume",
+          "first_version": "08",
+          "initial_error": 47.398085506829695,
+          "current_error": 9.371106635425592,
+          "score": 92.09157371212785,
+          "assessed": true,
+          "score_source": "first_available_error_mapping"
+        },
+        {
           "id": "grid",
+          "first_version": null,
           "initial_error": null,
           "current_error": null,
           "score": 0,
@@ -3640,6 +3723,7 @@
         },
         {
           "id": "time",
+          "first_version": null,
           "initial_error": null,
           "current_error": null,
           "score": 0,
@@ -3647,46 +3731,51 @@
           "score_source": "unassessed_zero_convention"
         }
       ],
-      "total": 0.0,
-      "assessed_count": 0
+      "total": 30.666001097135275,
+      "assessed_count": 2
     },
     {
       "version": "Final",
       "dimensions": [
         {
-          "id": "ambient",
-          "initial_error": null,
-          "current_error": null,
-          "score": 0,
-          "assessed": false,
-          "score_source": "unassessed_zero_convention"
-        },
-        {
-          "id": "plume",
-          "initial_error": null,
-          "current_error": null,
-          "score": 0,
-          "assessed": false,
-          "score_source": "unassessed_zero_convention"
-        },
-        {
-          "id": "exposure",
-          "initial_error": null,
-          "current_error": null,
-          "score": 0,
-          "assessed": false,
-          "score_source": "unassessed_zero_convention"
+          "id": "source",
+          "first_version": "03",
+          "initial_error": 0.993185897061963,
+          "current_error": 1.3045041491466236e-08,
+          "score": 99.99999947461833,
+          "assessed": true,
+          "score_source": "first_available_error_mapping"
         },
         {
           "id": "mass",
-          "initial_error": null,
-          "current_error": 4.0686030843062326e-05,
+          "first_version": "01",
+          "initial_error": 1.711800045566442e-11,
+          "current_error": null,
           "score": 0,
           "assessed": false,
           "score_source": "unassessed_zero_convention"
         },
         {
+          "id": "ground",
+          "first_version": "08",
+          "initial_error": 73.40867597696152,
+          "current_error": 14.857121606142854,
+          "score": 91.90443287068379,
+          "assessed": true,
+          "score_source": "first_available_error_mapping"
+        },
+        {
+          "id": "volume",
+          "first_version": "08",
+          "initial_error": 47.398085506829695,
+          "current_error": 9.371106635425592,
+          "score": 92.09157371212785,
+          "assessed": true,
+          "score_source": "first_available_error_mapping"
+        },
+        {
           "id": "grid",
+          "first_version": null,
           "initial_error": null,
           "current_error": null,
           "score": 0,
@@ -3695,6 +3784,7 @@
         },
         {
           "id": "time",
+          "first_version": null,
           "initial_error": null,
           "current_error": null,
           "score": 0,
@@ -3702,8 +3792,8 @@
           "score_source": "unassessed_zero_convention"
         }
       ],
-      "total": 0.0,
-      "assessed_count": 0
+      "total": 47.33266767623834,
+      "assessed_count": 3
     }
   ]
 }

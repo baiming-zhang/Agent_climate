@@ -1,17 +1,17 @@
 {
-  "release": "hangzhou-relative-scores-20261201-v6",
+  "release": "hangzhou-relative-scores-20261130-v7-first-available",
   "snapshot": "2026-11-29",
-  "updated_UTC": "2026-12-01T06:07:24.545900+00:00",
+  "updated_UTC": "2026-12-01T06:31:13.295461+00:00",
   "versions": 11,
   "actual_metric_records": 169,
   "matched_field_pairs": 9,
   "new_solver_steps": 0,
   "new_video_frames_rendered": 0,
   "arbitrary_rubric_removed": true,
-  "linear_error_scale": "100*(1-E/E0)",
-  "initial_reference_error_required": true,
-  "aggregate_value": 0.0,
-  "aggregate_status": "computed_with_user_unassessed_zero_rule",
+  "linear_error_scale": "max(0,100-40*E/E_first)",
+  "initial_reference_error_required": false,
+  "aggregate_value": 47.33266767623834,
+  "aggregate_status": "computed_first_available_60_baseline",
   "languages": [
     "en",
     "zh-CN"
@@ -23,5 +23,8 @@
   "fixed_metric_count": 6,
   "score_weights": "equal",
   "raw_missing_measurements": "null",
-  "relative_scores_csv": true
+  "relative_scores_csv": true,
+  "first_available_error_reference": true,
+  "first_assessed_score": 60,
+  "score_animation": true
 }
