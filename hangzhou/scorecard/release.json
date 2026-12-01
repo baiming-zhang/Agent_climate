@@ -1,7 +1,7 @@
 {
-  "release": "hangzhou-actual-metrics-20261130-v5-compact",
+  "release": "hangzhou-relative-scores-20261201-v6",
   "snapshot": "2026-11-29",
-  "updated_UTC": "2026-11-30T13:41:32.455932+00:00",
+  "updated_UTC": "2026-12-01T06:07:24.545900+00:00",
   "versions": 11,
   "actual_metric_records": 169,
   "matched_field_pairs": 9,
@@ -10,13 +10,18 @@
   "arbitrary_rubric_removed": true,
   "linear_error_scale": "100*(1-E/E0)",
   "initial_reference_error_required": true,
-  "aggregate_value": null,
-  "aggregate_status": "not_assessed_missing_initial_reference_errors",
+  "aggregate_value": 0.0,
+  "aggregate_status": "computed_with_user_unassessed_zero_rule",
   "languages": [
     "en",
     "zh-CN"
   ],
   "media_unchanged": true,
   "compact_copy": true,
-  "technical_details_collapsed": true
+  "technical_details_collapsed": true,
+  "unassessed_score": 0,
+  "fixed_metric_count": 6,
+  "score_weights": "equal",
+  "raw_missing_measurements": "null",
+  "relative_scores_csv": true
 }
