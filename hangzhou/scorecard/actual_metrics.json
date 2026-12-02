@@ -4115,5 +4115,625 @@
       "transport_time_results.json": "6f7ea4836395475f12addc0abb3a6c443e03730c7eb8431c73602dd3d5994c9e",
       "weather_convergence_results.json": "bab0c239a53aa086eb49889f45d61e6300376a01c07439613233ef0b2cb0ba71"
     }
+  },
+  "quality_standard": {
+    "policy_id": "hangzhou-numerical-quality-v1",
+    "adopted_UTC": "2026-12-02T00:44:01.426786+00:00",
+    "adoption_scope": "Post-hoc standardization of retained checks; targets are prospective project defaults, not previously preregistered or official air-quality regulations.",
+    "completion_policy_unchanged": true,
+    "quality_formula": "clip(100-40*E/E0,60,100)",
+    "score_meaning": "Within-protocol numerical reference agreement, not observed prediction accuracy.",
+    "reference_configurations_scored": false,
+    "missing_quality_score": null,
+    "quality_aggregate": null,
+    "quality_aggregate_requirements": [
+      "all six fixed categories assessed under one declared common benchmark protocol",
+      "all applicable hard gates passed",
+      "unchanged predeclared baseline/reference/units/support",
+      "equal weights across the six categories; never renormalize over only available categories"
+    ],
+    "default_targets": {
+      "relative_L1_percent": 5,
+      "local_peak_percent": 10,
+      "confidence_percent": 95,
+      "minimum_independent_runs": 5,
+      "absolute_CI_halfwidth_ug_m3": 0.05,
+      "relative_mass_residual": 1e-06
+    },
+    "categories": [
+      {
+        "id": "source",
+        "name": {
+          "en": "Source accounting",
+          "zh": "源项核算"
+        },
+        "metric": {
+          "en": "Missing declared emission-mass fraction; rate, outlet height and location checks.",
+          "zh": "声明排放量的遗漏比例；速率、管口高度和位置检查。"
+        },
+        "reference": {
+          "en": "One frozen, dated source inventory and its cited source records.",
+          "zh": "同一份冻结、有年代信息的源清单及逐项引用资料。"
+        },
+        "rule": {
+          "en": "Account for all declared source mass. Rates must match the frozen input within1e-6 relative. Release coordinates and outlet height must agree within documented input uncertainty; unknown uncertainty remains pending.",
+          "zh": "覆盖全部声明源量；速率相对冻结输入差异≤1e-6。实际释放坐标及管口高度误差须落在有据可查的输入不确定度内；缺少该依据则待评估。"
+        },
+        "status": {
+          "en": "Pending unified source-record assessment",
+          "zh": "待统一源资料评估"
+        },
+        "current": {
+          "en": "Source-mass ratio is recorded; it does not establish a complete contemporary emission inventory.",
+          "zh": "已有源量比记录，尚不能据此证明已覆盖当前全部真实排放。"
+        },
+        "pending": [
+          "source-record uncertainty",
+          "complete contemporary inventory"
+        ],
+        "primary_error": "missing_declared_mass_fraction"
+      },
+      {
+        "id": "mass",
+        "name": {
+          "en": "Mass conservation",
+          "zh": "质量守恒"
+        },
+        "metric": {
+          "en": "Maximum absolute and relative budget residual.",
+          "zh": "最大绝对与相对质量预算残差。"
+        },
+        "reference": {
+          "en": "Emitted + initial = airborne + dry + wet + outflow + declared chemical loss.",
+          "zh": "排放与初始质量 = 空中 + 干沉降 + 湿沉降 + 域外流出 + 声明的化学损失。"
+        },
+        "rule": {
+          "en": "Pass the original frozen case-specific absolute limit and the prospective1e-6 relative target. Include all terms; preserve signed residuals and original precision.",
+          "zh": "同时满足原算例冻结的绝对限值及新增的1e-6相对目标。收支项必须完整，保留有符号残差及原始精度。"
+        },
+        "status": {
+          "en": "Short-case checks passed; no production quality score assigned",
+          "zh": "短测质量门通过；正式结果质量分未赋值"
+        },
+        "current": {
+          "en": "Maximum residual0.04393g; maximum relative residual1.73e-08in the time-refinement cohort.",
+          "zh": "最大残差0.04393g；时间加密组最大相对残差1.73e-08。"
+        },
+        "pending": [
+          "one declared baseline for the common production-quality protocol"
+        ],
+        "primary_error": "maximum_relative_mass_residual"
+      },
+      {
+        "id": "ground",
+        "name": {
+          "en": "Near-ground sampling",
+          "zh": "近地面采样"
+        },
+        "metric": {
+          "en": "Area-weighted relative L1;95%CI of exposure means at fixed receptors.",
+          "zh": "面积加权相对L1；固定受体暴露均值的95%置信区间。"
+        },
+        "reference": {
+          "en": "N and2N ensemble means on the same native0–25m layer, grid, emissions and time window.",
+          "zh": "同一原生0–25m层、网格、源项与时段上的N和2N集合均值。"
+        },
+        "rule": {
+          "en": "L1≤5%; local-peak change≤10%. With at least5 independent complete-run replicates per setting, CI half-width≤max(5%of the mean,0.05µg/m³). Report distribution/CI assumptions.",
+          "zh": "L1≤5%，局地峰值变化≤10%。每组至少5次独立完整随机实现，均值置信区间半宽≤max(均值的5%,0.05µg/m³)，并披露分布与区间假设。"
+        },
+        "status": {
+          "en": "Pending independent-run confidence intervals",
+          "zh": "待独立随机实现置信区间"
+        },
+        "current": {
+          "en": "Retained single-pair maximum hourly L1:14.8571%.",
+          "zh": "现存单对粒子数测试最大小时L1：14.8571%。"
+        },
+        "pending": [
+          "independent-run ensemble",
+          "CI coverage/half-width"
+        ],
+        "primary_error": "ensemble_ground_relative_L1_percent"
+      },
+      {
+        "id": "volume",
+        "name": {
+          "en": "3D sampling",
+          "zh": "三维采样"
+        },
+        "metric": {
+          "en": "Volume-weighted relative L1; integrated mass and local-peak sensitivity.",
+          "zh": "体积加权相对L1、积分质量及局地峰值敏感性。"
+        },
+        "reference": {
+          "en": "Independent N/2N ensemble means on fixed physical3D volumes.",
+          "zh": "固定物理三维体积上的独立N/2N集合均值。"
+        },
+        "rule": {
+          "en": "L1≤5%; local-peak change≤10%; independent-run uncertainty meets the same95%CI target. Changing output bins must not be presented as finer physical dynamics.",
+          "zh": "L1≤5%，局地峰值变化≤10%；独立实现的不确定度满足相同95%区间目标。增加输出分箱不能冒充加密了物理求解。"
+        },
+        "status": {
+          "en": "Pending independent-run confidence intervals",
+          "zh": "待独立随机实现置信区间"
+        },
+        "current": {
+          "en": "Retained single-pair maximum hourly L1:9.3711%.",
+          "zh": "现存单对粒子数测试最大小时L1：9.3711%。"
+        },
+        "pending": [
+          "independent-run ensemble",
+          "fixed-volume peak uncertainty"
+        ],
+        "primary_error": "ensemble_volume_relative_L1_percent"
+      },
+      {
+        "id": "grid",
+        "name": {
+          "en": "Horizontal and vertical grids",
+          "zh": "水平与垂直网格"
+        },
+        "metric": {
+          "en": "Fixed-reference RMSE/L1 and refinement trend of declared exposure quantities.",
+          "zh": "固定参考RMSE/L1及预先声明的暴露量加密趋势。"
+        },
+        "reference": {
+          "en": "Three actual horizontal levels and separate true vertical-level refinement; common physical comparison support.",
+          "zh": "三个实际水平网格与单独的真实垂直求解层加密；统一物理比较范围。"
+        },
+        "rule": {
+          "en": "Ensemble concentration L1≤5%; peak change≤10%; primary quantities contract or have a justified asymptotic error estimate. Use GCI/Richardson only after its assumptions are supported. Preserve physical terrain/source inputs.",
+          "zh": "集合浓度L1≤5%，峰值变化≤10%；主要量差值应缩小或有成立的渐近误差估计。仅在假设获支持后使用GCI/Richardson外推；固定物理地形与源输入。"
+        },
+        "status": {
+          "en": "Horizontal trend observed; vertical and ensemble checks pending",
+          "zh": "水平网格有趋势；垂直与集合检验待补"
+        },
+        "current": {
+          "en": "3–1.5km ground/3D L1:34.7479% /37.4330%.",
+          "zh": "3–1.5km地表/三维L1：34.7479% /37.4330%。"
+        },
+        "pending": [
+          "vertical solver-grid study",
+          "ensemble comparison",
+          "representative weather windows"
+        ],
+        "primary_error": "fixed_reference_grid_RMSE"
+      },
+      {
+        "id": "time",
+        "name": {
+          "en": "Weather and transport time steps",
+          "zh": "气象与输运时间步长"
+        },
+        "metric": {
+          "en": "Fixed-reference concentration RMSE/L1 and primary weather refinement trends.",
+          "zh": "固定参考浓度RMSE/L1与主要气象量的时间加密趋势。"
+        },
+        "reference": {
+          "en": "Three actual time levels; weather and particle integration tested separately with other inputs held fixed.",
+          "zh": "三个实际时间层级；固定其他输入，分别测试气象与粒子积分。"
+        },
+        "rule": {
+          "en": "Ensemble concentration L1≤5%; peak change≤10%; inspect adaptive stepping/coupling clocks and contraction of primary transport-driving weather quantities. Sampling uncertainty must be separated.",
+          "zh": "集合浓度L1≤5%，峰值变化≤10%；检查自适应步长、耦合时钟及驱动输运的主要气象量差值是否缩小；分离随机采样不确定度。"
+        },
+        "status": {
+          "en": "Convergence not established",
+          "zh": "尚未确立收敛"
+        },
+        "current": {
+          "en": "30–15s ground/3D L1:13.3104% /7.9345%; north/vertical wind differences do not contract.",
+          "zh": "30–15s地表/三维L1：13.3104% /7.9345%；北向风与垂直风差值未缩小。"
+        },
+        "pending": [
+          "independent-run ensemble",
+          "weather refinement support",
+          "representative weather windows"
+        ],
+        "primary_error": "fixed_reference_time_RMSE"
+      }
+    ],
+    "hard_gates": [
+      {
+        "id": "physical_scope",
+        "name": {
+          "en": "Physical scope",
+          "zh": "物理范围"
+        },
+        "rule": {
+          "en": "Execute the claimed3D equations, physical outlet release, height-dependent wind, terrain handling and applicable sinks. A2D/kinematic baseline is evaluated only within its declared tier.",
+          "zh": "实际执行所声明的三维方程、物理管口释放、随高度变化的风场、地形处理及适用的沉降过程；二维/运动学基线只能在其声明层级内评价。"
+        },
+        "retained_status": "scope_specific"
+      },
+      {
+        "id": "duration",
+        "name": {
+          "en": "Continuous duration",
+          "zh": "连续时长"
+        },
+        "rule": {
+          "en": "Actual end time, hourly coverage and carried pollutant mass must match the requested period. Repeated short clips or daily resets do not qualify.",
+          "zh": "实际结束时刻、逐小时覆盖与污染质量连续传递必须对应目标时段；重复短片或每日清零不合格。"
+        },
+        "retained_status": "scope_specific"
+      },
+      {
+        "id": "finite",
+        "name": {
+          "en": "Finite valid fields",
+          "zh": "有效场有限值"
+        },
+        "rule": {
+          "en": "Nonfinite count=0 in all required populated fields.",
+          "zh": "全部必需且有定义的场中，非有限值数量为0。"
+        },
+        "retained_status": "short_checks_passed"
+      },
+      {
+        "id": "nonnegative",
+        "name": {
+          "en": "Pollutant nonnegativity",
+          "zh": "污染物非负"
+        },
+        "rule": {
+          "en": "Negative pollutant concentration/deposition count=0; preserve raw values without clipping.",
+          "zh": "负污染浓度或负沉降数量为0；保留原值，不裁剪修饰。"
+        },
+        "retained_status": "short_checks_passed"
+      },
+      {
+        "id": "zero",
+        "name": {
+          "en": "Zero control",
+          "zh": "零排放对照"
+        },
+        "rule": {
+          "en": "With zero source, zero background and zero pollutant inflow, every pollutant output is zero. Existing applicable proofs may be reused; this supplementary study did not add a new zero run.",
+          "zh": "在零源、零背景、零污染入流时，全部污染输出为零。可复用适用的已有证明；本次补测没有新增零排放运行。"
+        },
+        "retained_status": "not_retested_here"
+      },
+      {
+        "id": "mass",
+        "name": {
+          "en": "Mass closure",
+          "zh": "质量闭合"
+        },
+        "rule": {
+          "en": "Preserve the original case-specific budget gate and all loss terms. Invalid runs are not graded at the60-point floor.",
+          "zh": "保留原算例质量门及全部损失项；无效运行不能用60分保底掩盖。"
+        },
+        "retained_status": "short_checks_passed"
+      },
+      {
+        "id": "geometry",
+        "name": {
+          "en": "Geometry and units",
+          "zh": "几何与单位"
+        },
+        "rule": {
+          "en": "Positive pressure/layer thickness; common coordinates, physical AGL heights, unit conversions and complete masks. Do not discard inconvenient cells.",
+          "zh": "气压与层厚为正；坐标、物理离地高度、单位转换与完整掩膜一致，不丢弃不利格点。"
+        },
+        "retained_status": "short_checks_passed"
+      }
+    ],
+    "reference_scores": [
+      {
+        "id": "grid_ground_0_25m_0",
+        "group": "grid_ground_0_25m",
+        "study": "grid",
+        "support": "ground_0_25m",
+        "label": {
+          "en": "Ground",
+          "zh": "地表"
+        },
+        "configuration": "6 km",
+        "reference": "1.5 km",
+        "reference_type": "finest_numerical_reference",
+        "baseline_configuration": "6 km",
+        "baseline_RMSE_ug_m3": 0.21091683700860475,
+        "RMSE_ug_m3": 0.21091683700860475,
+        "score": 60,
+        "role": "baseline",
+        "scored": true,
+        "production_score": false,
+        "scope": {
+          "en": "Actual3h regional test; fixed physical plume handoff.",
+          "zh": "实际三小时区域短测；固定物理羽流交接。"
+        }
+      },
+      {
+        "id": "grid_ground_0_25m_1",
+        "group": "grid_ground_0_25m",
+        "study": "grid",
+        "support": "ground_0_25m",
+        "label": {
+          "en": "Ground",
+          "zh": "地表"
+        },
+        "configuration": "3 km",
+        "reference": "1.5 km",
+        "reference_type": "finest_numerical_reference",
+        "baseline_configuration": "6 km",
+        "baseline_RMSE_ug_m3": 0.21091683700860475,
+        "RMSE_ug_m3": 0.09383547873408819,
+        "score": 82.20426968943025,
+        "role": "candidate",
+        "scored": true,
+        "production_score": false,
+        "scope": {
+          "en": "Actual3h regional test; fixed physical plume handoff.",
+          "zh": "实际三小时区域短测；固定物理羽流交接。"
+        }
+      },
+      {
+        "id": "grid_ground_0_25m_2",
+        "group": "grid_ground_0_25m",
+        "study": "grid",
+        "support": "ground_0_25m",
+        "label": {
+          "en": "Ground",
+          "zh": "地表"
+        },
+        "configuration": "1.5 km",
+        "reference": "1.5 km",
+        "reference_type": "finest_numerical_reference",
+        "baseline_configuration": "6 km",
+        "baseline_RMSE_ug_m3": 0.21091683700860475,
+        "RMSE_ug_m3": 0.0,
+        "score": null,
+        "role": "reference_only",
+        "scored": false,
+        "production_score": false,
+        "scope": {
+          "en": "Actual3h regional test; fixed physical plume handoff.",
+          "zh": "实际三小时区域短测；固定物理羽流交接。"
+        }
+      },
+      {
+        "id": "grid_volume_0_10km_0",
+        "group": "grid_volume_0_10km",
+        "study": "grid",
+        "support": "volume_0_10km",
+        "label": {
+          "en": "3D volume",
+          "zh": "三维"
+        },
+        "configuration": "6 km",
+        "reference": "1.5 km",
+        "reference_type": "finest_numerical_reference",
+        "baseline_configuration": "6 km",
+        "baseline_RMSE_ug_m3": 0.01952771688750517,
+        "RMSE_ug_m3": 0.01952771688750517,
+        "score": 60,
+        "role": "baseline",
+        "scored": true,
+        "production_score": false,
+        "scope": {
+          "en": "Actual3h regional test; fixed physical plume handoff.",
+          "zh": "实际三小时区域短测；固定物理羽流交接。"
+        }
+      },
+      {
+        "id": "grid_volume_0_10km_1",
+        "group": "grid_volume_0_10km",
+        "study": "grid",
+        "support": "volume_0_10km",
+        "label": {
+          "en": "3D volume",
+          "zh": "三维"
+        },
+        "configuration": "3 km",
+        "reference": "1.5 km",
+        "reference_type": "finest_numerical_reference",
+        "baseline_configuration": "6 km",
+        "baseline_RMSE_ug_m3": 0.01952771688750517,
+        "RMSE_ug_m3": 0.00842984053286579,
+        "score": 82.73256298946113,
+        "role": "candidate",
+        "scored": true,
+        "production_score": false,
+        "scope": {
+          "en": "Actual3h regional test; fixed physical plume handoff.",
+          "zh": "实际三小时区域短测；固定物理羽流交接。"
+        }
+      },
+      {
+        "id": "grid_volume_0_10km_2",
+        "group": "grid_volume_0_10km",
+        "study": "grid",
+        "support": "volume_0_10km",
+        "label": {
+          "en": "3D volume",
+          "zh": "三维"
+        },
+        "configuration": "1.5 km",
+        "reference": "1.5 km",
+        "reference_type": "finest_numerical_reference",
+        "baseline_configuration": "6 km",
+        "baseline_RMSE_ug_m3": 0.01952771688750517,
+        "RMSE_ug_m3": 0.0,
+        "score": null,
+        "role": "reference_only",
+        "scored": false,
+        "production_score": false,
+        "scope": {
+          "en": "Actual3h regional test; fixed physical plume handoff.",
+          "zh": "实际三小时区域短测；固定物理羽流交接。"
+        }
+      },
+      {
+        "id": "time_ground_0_25m_0",
+        "group": "time_ground_0_25m",
+        "study": "time",
+        "support": "ground_0_25m",
+        "label": {
+          "en": "Ground",
+          "zh": "地表"
+        },
+        "configuration": "60 s / CTL10",
+        "reference": "15 s / CTL40",
+        "reference_type": "finest_numerical_reference",
+        "baseline_configuration": "60 s / CTL10",
+        "baseline_RMSE_ug_m3": 0.059697302182667736,
+        "RMSE_ug_m3": 0.059697302182667736,
+        "score": 60,
+        "role": "baseline",
+        "scored": true,
+        "production_score": false,
+        "scope": {
+          "en": "Actual10h adjustment+3h report; weather and plume handoff fixed.",
+          "zh": "实际10小时调整加3小时报告；风场与羽流交接固定。"
+        }
+      },
+      {
+        "id": "time_ground_0_25m_1",
+        "group": "time_ground_0_25m",
+        "study": "time",
+        "support": "ground_0_25m",
+        "label": {
+          "en": "Ground",
+          "zh": "地表"
+        },
+        "configuration": "30 s / CTL20",
+        "reference": "15 s / CTL40",
+        "reference_type": "finest_numerical_reference",
+        "baseline_configuration": "60 s / CTL10",
+        "baseline_RMSE_ug_m3": 0.059697302182667736,
+        "RMSE_ug_m3": 0.048582754872296185,
+        "score": 67.44726941017345,
+        "role": "candidate",
+        "scored": true,
+        "production_score": false,
+        "scope": {
+          "en": "Actual10h adjustment+3h report; weather and plume handoff fixed.",
+          "zh": "实际10小时调整加3小时报告；风场与羽流交接固定。"
+        }
+      },
+      {
+        "id": "time_ground_0_25m_2",
+        "group": "time_ground_0_25m",
+        "study": "time",
+        "support": "ground_0_25m",
+        "label": {
+          "en": "Ground",
+          "zh": "地表"
+        },
+        "configuration": "15 s / CTL40",
+        "reference": "15 s / CTL40",
+        "reference_type": "finest_numerical_reference",
+        "baseline_configuration": "60 s / CTL10",
+        "baseline_RMSE_ug_m3": 0.059697302182667736,
+        "RMSE_ug_m3": 0.0,
+        "score": null,
+        "role": "reference_only",
+        "scored": false,
+        "production_score": false,
+        "scope": {
+          "en": "Actual10h adjustment+3h report; weather and plume handoff fixed.",
+          "zh": "实际10小时调整加3小时报告；风场与羽流交接固定。"
+        }
+      },
+      {
+        "id": "time_volume_0_10km_0",
+        "group": "time_volume_0_10km",
+        "study": "time",
+        "support": "volume_0_10km",
+        "label": {
+          "en": "3D volume",
+          "zh": "三维"
+        },
+        "configuration": "60 s / CTL10",
+        "reference": "15 s / CTL40",
+        "reference_type": "finest_numerical_reference",
+        "baseline_configuration": "60 s / CTL10",
+        "baseline_RMSE_ug_m3": 0.004530250642325687,
+        "RMSE_ug_m3": 0.004530250642325687,
+        "score": 60,
+        "role": "baseline",
+        "scored": true,
+        "production_score": false,
+        "scope": {
+          "en": "Actual10h adjustment+3h report; weather and plume handoff fixed.",
+          "zh": "实际10小时调整加3小时报告；风场与羽流交接固定。"
+        }
+      },
+      {
+        "id": "time_volume_0_10km_1",
+        "group": "time_volume_0_10km",
+        "study": "time",
+        "support": "volume_0_10km",
+        "label": {
+          "en": "3D volume",
+          "zh": "三维"
+        },
+        "configuration": "30 s / CTL20",
+        "reference": "15 s / CTL40",
+        "reference_type": "finest_numerical_reference",
+        "baseline_configuration": "60 s / CTL10",
+        "baseline_RMSE_ug_m3": 0.004530250642325687,
+        "RMSE_ug_m3": 0.00359232464148144,
+        "score": 68.2814490843513,
+        "role": "candidate",
+        "scored": true,
+        "production_score": false,
+        "scope": {
+          "en": "Actual10h adjustment+3h report; weather and plume handoff fixed.",
+          "zh": "实际10小时调整加3小时报告；风场与羽流交接固定。"
+        }
+      },
+      {
+        "id": "time_volume_0_10km_2",
+        "group": "time_volume_0_10km",
+        "study": "time",
+        "support": "volume_0_10km",
+        "label": {
+          "en": "3D volume",
+          "zh": "三维"
+        },
+        "configuration": "15 s / CTL40",
+        "reference": "15 s / CTL40",
+        "reference_type": "finest_numerical_reference",
+        "baseline_configuration": "60 s / CTL10",
+        "baseline_RMSE_ug_m3": 0.004530250642325687,
+        "RMSE_ug_m3": 0.0,
+        "score": null,
+        "role": "reference_only",
+        "scored": false,
+        "production_score": false,
+        "scope": {
+          "en": "Actual10h adjustment+3h report; weather and plume handoff fixed.",
+          "zh": "实际10小时调整加3小时报告；风场与羽流交接固定。"
+        }
+      }
+    ],
+    "current_quality_total_status": {
+      "en": "Not assessed for the full15-day production",
+      "zh": "完整15天正式结果待评估"
+    },
+    "sources": [
+      {
+        "title": "NASA: grid convergence and asymptotic assumptions",
+        "url": "https://www.grc.nasa.gov/www/wind/valid/tutorial/spatconv.html"
+      },
+      {
+        "title": "NASA: verification and validation",
+        "url": "https://www.grc.nasa.gov/www/wind/valid/tutorial/overview.html"
+      },
+      {
+        "title": "NIST: confidence limits for the mean",
+        "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm"
+      }
+    ],
+    "source_SHA256": {
+      "weather_convergence_results.json": "bab0c239a53aa086eb49889f45d61e6300376a01c07439613233ef0b2cb0ba71",
+      "regional_grid_results.json": "28fba1869b3f8513562d306c9225774a7eba860b6ffc3b5d7b78070e42a22479",
+      "transport_time_results.json": "6f7ea4836395475f12addc0abb3a6c443e03730c7eb8431c73602dd3d5994c9e"
+    },
+    "new_solver_steps": 0
   }
 }

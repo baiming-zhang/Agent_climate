@@ -1,7 +1,7 @@
 {
-  "release": "hangzhou-assessment-completion-with-refinement-v9",
+  "release": "hangzhou-completion-and-quality-standard-v10",
   "snapshot": "2026-11-29",
-  "updated_UTC": "2026-12-01T21:51:44.463154+00:00",
+  "updated_UTC": "2026-12-02T00:44:01.467019+00:00",
   "versions": 12,
   "actual_metric_records": 177,
   "matched_field_pairs": 9,
@@ -32,5 +32,8 @@
   "user_defined_completion_score": true,
   "historical_Final_aggregate_value": 86.66666666666667,
   "supplementary_assessment_id": "Check",
-  "full_numerical_convergence_established": false
+  "full_numerical_convergence_established": false,
+  "quality_standard": "hangzhou-numerical-quality-v1",
+  "quality_total": null,
+  "completion_total_unchanged": true
 }

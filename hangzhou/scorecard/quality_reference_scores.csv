@@ -1,0 +1,13 @@
+﻿group,configuration,reference,baseline_configuration,baseline_RMSE_ug_m3,RMSE_ug_m3,score,role,production_score
+grid_ground_0_25m,6 km,1.5 km,6 km,0.21091683700860475,0.21091683700860475,60,baseline,False
+grid_ground_0_25m,3 km,1.5 km,6 km,0.21091683700860475,0.09383547873408819,82.20426968943025,candidate,False
+grid_ground_0_25m,1.5 km,1.5 km,6 km,0.21091683700860475,0.0,,reference_only,False
+grid_volume_0_10km,6 km,1.5 km,6 km,0.01952771688750517,0.01952771688750517,60,baseline,False
+grid_volume_0_10km,3 km,1.5 km,6 km,0.01952771688750517,0.00842984053286579,82.73256298946113,candidate,False
+grid_volume_0_10km,1.5 km,1.5 km,6 km,0.01952771688750517,0.0,,reference_only,False
+time_ground_0_25m,60 s / CTL10,15 s / CTL40,60 s / CTL10,0.059697302182667736,0.059697302182667736,60,baseline,False
+time_ground_0_25m,30 s / CTL20,15 s / CTL40,60 s / CTL10,0.059697302182667736,0.048582754872296185,67.44726941017345,candidate,False
+time_ground_0_25m,15 s / CTL40,15 s / CTL40,60 s / CTL10,0.059697302182667736,0.0,,reference_only,False
+time_volume_0_10km,60 s / CTL10,15 s / CTL40,60 s / CTL10,0.004530250642325687,0.004530250642325687,60,baseline,False
+time_volume_0_10km,30 s / CTL20,15 s / CTL40,60 s / CTL10,0.004530250642325687,0.00359232464148144,68.2814490843513,candidate,False
+time_volume_0_10km,15 s / CTL40,15 s / CTL40,60 s / CTL10,0.004530250642325687,0.0,,reference_only,False
