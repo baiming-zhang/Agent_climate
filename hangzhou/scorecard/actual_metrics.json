@@ -3176,7 +3176,7 @@
     "The final production inherits the selected 3-hour sampling evidence; it is not a new 360-hour convergence test."
   ],
   "no_arbitrary_rating": true,
-  "aggregate_available": true,
+  "aggregate_available": false,
   "error_dimensions": [
     {
       "id": "source",
@@ -3233,7 +3233,7 @@
       "first_error": 0.048582754872296185
     }
   ],
-  "score_type": "cumulative_assessment_completion",
+  "score_type": "fixed_reference_numerical_error",
   "user_defined_completion_score": true,
   "linear_error_policy": {
     "formula": "S_k(t)=60+40*I(assessment_exists_at_or_before_t)",
@@ -4735,5 +4735,16 @@
       "transport_time_results.json": "6f7ea4836395475f12addc0abb3a6c443e03730c7eb8431c73602dd3d5994c9e"
     },
     "new_solver_steps": 0
+  },
+  "historical_score_type": "cumulative_assessment_completion",
+  "primary_score_policy": {
+    "formula": "clip(100-40*E/E0,60,100)",
+    "baseline_score": 60,
+    "zero_error_score": 100,
+    "final_version_assigned_100": false,
+    "completion_is_not_primary_score": true,
+    "missing_error_score": null,
+    "reference_self_score": null,
+    "source": "quality_standard.reference_scores"
   }
 }
