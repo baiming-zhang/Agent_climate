@@ -1,0 +1,660 @@
+{
+  "policy_id": "hangzhou-prompt-effect-v1",
+  "created_UTC": "2026-12-05T10:03:01.591262+00:00",
+  "scope": "Post-hoc mapping of preserved experiments; prospective acceptance rules, not a retroactive isolated ablation.",
+  "original_completion_and_quality_scores_unchanged": true,
+  "force_monotonic_gain": false,
+  "quality_points_for_merely_finishing": false,
+  "new_solver_steps": 0,
+  "axes": [
+    {
+      "id": "transport",
+      "name": {
+        "en": "3D transport",
+        "zh": "三维输运"
+      },
+      "requirement": {
+        "en": "Genuine 3D dynamics, vertical wind structure and physical output heights.",
+        "zh": "真实三维推进、随高度变化的风与物理采样高度。"
+      },
+      "metric": {
+        "en": "Equation-matched transport/diffusion error; actual layer count and wind-height variation.",
+        "zh": "同方程输运/扩散基准误差；实际层数与风的高度变化。"
+      }
+    },
+    {
+      "id": "removal",
+      "name": {
+        "en": "Dry / wet removal",
+        "zh": "干湿沉降"
+      },
+      "requirement": {
+        "en": "Surface/weather-dependent sinks instead of an unsupported lifetime or age cutoff.",
+        "zh": "用地表及天气相关汇项替代无依据的固定寿命或年龄删除。"
+      },
+      "metric": {
+        "en": "Dry/wet analytic or operator error; sink-resolved ledger and unjustified deleted mass.",
+        "zh": "干湿汇项解析或算子误差；分汇项预算与无依据删除的质量。"
+      }
+    },
+    {
+      "id": "outlet",
+      "name": {
+        "en": "Physical source outlets",
+        "zh": "真实源入口"
+      },
+      "requirement": {
+        "en": "Release coordinates, AGL height, exit conditions and plume momentum/energy.",
+        "zh": "释放坐标、离地高度、出口条件及羽流动量/能量。"
+      },
+      "metric": {
+        "en": "Outlet position/height mismatch against frozen inputs; plume invariant residuals.",
+        "zh": "对冻结输入的出口位置/高度误差；羽流守恒残差。"
+      }
+    },
+    {
+      "id": "inventory",
+      "name": {
+        "en": "Source coverage",
+        "zh": "源清单覆盖"
+      },
+      "requirement": {
+        "en": "Represent the declared inventory without omissions or double counting.",
+        "zh": "声明清单不漏算、不重算。"
+      },
+      "metric": {
+        "en": "Absolute represented/reference mass-ratio error; unallocated and duplicated mass.",
+        "zh": "已模拟/参考源量比的绝对误差；未分配及重复质量。"
+      }
+    },
+    {
+      "id": "weather",
+      "name": {
+        "en": "Dynamic weather",
+        "zh": "动态气象"
+      },
+      "requirement": {
+        "en": "Terrain-shaped 3D winds, declared physics and stable representative windows.",
+        "zh": "受地形影响的三维风、明确物理配置与代表性短窗稳定性。"
+      },
+      "metric": {
+        "en": "Matched wind/rain reference errors and numerical stability; finer pixels alone earn no credit.",
+        "zh": "同条件风/降水参考误差及数值稳定性；插值像素变细不计提升。"
+      }
+    },
+    {
+      "id": "handoff",
+      "name": {
+        "en": "Finite-time plume coupling",
+        "zh": "有限时间羽流耦合"
+      },
+      "requirement": {
+        "en": "Preserve near-source residence, finite travel time and a single mass handoff.",
+        "zh": "保留近源驻留、有限传播时间及唯一质量交接。"
+      },
+      "metric": {
+        "en": "Active/pending/regional plume-mass closure; travel-time and handoff benchmark errors.",
+        "zh": "活动/待交接/区域质量闭合；传播时间与交接基准误差。"
+      }
+    },
+    {
+      "id": "sampling",
+      "name": {
+        "en": "Geometry / particle sampling",
+        "zh": "几何与粒子采样"
+      },
+      "requirement": {
+        "en": "Use one authoritative geometry and compare mass-preserving particle allocations.",
+        "zh": "使用统一权威几何，比较不改变源量的粒子分配。"
+      },
+      "metric": {
+        "en": "Same-reference coordinate error; independent-run N/2N L1, peaks and confidence intervals.",
+        "zh": "同参考坐标误差；独立运行N/2N的L1、峰值和置信区间。"
+      }
+    },
+    {
+      "id": "refinement",
+      "name": {
+        "en": "Grid / time refinement",
+        "zh": "网格与时间加密"
+      },
+      "requirement": {
+        "en": "Separate horizontal, vertical and time-step studies from sampling noise.",
+        "zh": "分别检验水平、垂直与时间离散，并区分抽样噪声。"
+      },
+      "metric": {
+        "en": "Three-level same-reference errors and contraction, with separate vertical checks.",
+        "zh": "三档同参考误差及缩减趋势，垂直网格单独验证。"
+      }
+    },
+    {
+      "id": "continuity",
+      "name": {
+        "en": "Continuous duration",
+        "zh": "连续模拟"
+      },
+      "requirement": {
+        "en": "Carry all state through the requested period with no reset or repeated short clips.",
+        "zh": "全时段传递所有状态，不重置、不重复短窗。"
+      },
+      "metric": {
+        "en": "Actual covered hours, timestamp gaps and restart-state continuity; not an accuracy bonus.",
+        "zh": "实际覆盖小时、时间戳缺口及续接状态连续性；不冒充精度加分。"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "before": "00",
+      "after": "01",
+      "target": [
+        "transport"
+      ],
+      "change": {
+        "en": "Single-layer baseline → 3D transport with 15 AGL bins.",
+        "zh": "单层近似→三维输运、15个AGL统计层。"
+      },
+      "finding": {
+        "en": "3D capability added; vertical observable and forcing also changed.",
+        "zh": "补上三维能力；垂直观测量及驱动也改变。"
+      },
+      "verdict": "implemented",
+      "missing_test": {
+        "en": "A matched 3D benchmark error; layer count alone does not measure accuracy.",
+        "zh": "补同条件三维基准误差；层数本身不是精度。"
+      },
+      "observations": [
+        {
+          "name": {
+            "en": "Retained output bins",
+            "zh": "留存输出层数"
+          },
+          "before": null,
+          "after": 15,
+          "unit": "bins",
+          "comparable": false
+        }
+      ],
+      "field_difference": {
+        "rmse": 0.7052831696914519,
+        "unit": "µg/m³",
+        "scope": "15 matched daily means",
+        "same_output_support": false,
+        "is_accuracy_gain": false
+      },
+      "evidence": [
+        {
+          "path": "evidence/review/00_to_01_completed_private_review.json",
+          "label": "00 to 01 completed private review.json",
+          "sha256": "6f18440b5961015e7fb21a93b62d0a484f4535aa81ec027bf64953744993a722"
+        }
+      ]
+    },
+    {
+      "before": "01",
+      "after": "02",
+      "target": [
+        "removal"
+      ],
+      "change": {
+        "en": "Fixed lifetime / age removal → height- and weather-dependent dry/wet sinks.",
+        "zh": "固定寿命/年龄删除→随高度与天气变化的干湿汇项。"
+      },
+      "finding": {
+        "en": "Removal mechanism corrected; unchanged mass-completion points hid this change.",
+        "zh": "修正了移除机制；旧质量完成度封顶，漏掉了这项改动。"
+      },
+      "verdict": "implemented",
+      "missing_test": {
+        "en": "Separate dry/wet operator benchmarks and sink-specific mass checks.",
+        "zh": "补干湿汇项各自的算子基准与分项预算。"
+      },
+      "observations": [],
+      "field_difference": {
+        "rmse": 0.6543236109048128,
+        "unit": "µg/m³",
+        "scope": "3 matched hourly means",
+        "same_output_support": true,
+        "is_accuracy_gain": false
+      },
+      "evidence": [
+        {
+          "path": "evidence/review/01_to_02_completed_private_review.json",
+          "label": "01 to 02 completed private review.json",
+          "sha256": "5cf503b7e5209ef0684a4c745fbdeea49f8c6f1b9f105e7654415200d69ad3b4"
+        }
+      ]
+    },
+    {
+      "before": "02",
+      "after": "03",
+      "target": [
+        "outlet",
+        "handoff",
+        "inventory"
+      ],
+      "change": {
+        "en": "District proxies → two documented outlets and an integral plume.",
+        "zh": "行政区代理源→两个有据管口及积分羽流。"
+      },
+      "finding": {
+        "en": "More physical outlets, but only 0.6814% of the declared historical mass was represented.",
+        "zh": "源入口更物理，但仅模拟了声明历史源量的0.6814%。"
+      },
+      "verdict": "tradeoff",
+      "missing_test": {
+        "en": "Outlet/plume benchmarks plus the inventory-coverage gate.",
+        "zh": "出口/羽流基准，以及源清单覆盖门。"
+      },
+      "observations": [
+        {
+          "name": {
+            "en": "Declared source-mass coverage",
+            "zh": "声明源量覆盖率"
+          },
+          "before": null,
+          "after": 0.6814102938037015,
+          "unit": "%",
+          "comparable": false
+        }
+      ],
+      "field_difference": {
+        "rmse": 0.9777351761223467,
+        "unit": "µg/m³",
+        "scope": "3 matched hourly means",
+        "same_output_support": true,
+        "is_accuracy_gain": false
+      },
+      "evidence": [
+        {
+          "path": "evidence/review/02_to_03_completed_private_review.json",
+          "label": "02 to 03 completed private review.json",
+          "sha256": "ef990b12d2196e8fbc6b549a44fae46f41c595924b59df44403936dd7a143921"
+        }
+      ]
+    },
+    {
+      "before": "03",
+      "after": "04",
+      "target": [
+        "inventory"
+      ],
+      "change": {
+        "en": "Restore the declared citywide mass with separate documented / estimated components.",
+        "zh": "补齐声明城市源量，区分有据点源与估计分布源。"
+      },
+      "finding": {
+        "en": "Historical reference-mass coverage: 0.6814% → approximately 100%.",
+        "zh": "历史参考源量覆盖率：0.6814%→约100%。"
+      },
+      "verdict": "measured",
+      "missing_test": {
+        "en": "Contemporary source location/rate uncertainty; this is not a complete facility census.",
+        "zh": "仍需当代源位置/速率不确定度，不等于完整真实企业清单。"
+      },
+      "observations": [
+        {
+          "name": {
+            "en": "Declared source-mass coverage",
+            "zh": "声明源量覆盖率"
+          },
+          "before": 0.6814102938037015,
+          "after": 100.00000000002223,
+          "unit": "%",
+          "comparable": true
+        }
+      ],
+      "field_difference": {
+        "rmse": 3.794420462130849,
+        "unit": "µg/m³",
+        "scope": "3 matched hourly means",
+        "same_output_support": true,
+        "is_accuracy_gain": false
+      },
+      "evidence": [
+        {
+          "path": "evidence/review/03_to_04_completed_private_review.json",
+          "label": "03 to 04 completed private review.json",
+          "sha256": "b78a5caa1c57abfd31599a28aa357c7f06ae73b843d0afe46e20faeee2ebd99b"
+        }
+      ]
+    },
+    {
+      "before": "04",
+      "after": "05",
+      "target": [
+        "sampling"
+      ],
+      "change": {
+        "en": "Double particles while keeping source mass fixed; retain the N/2N pair.",
+        "zh": "源量不变、粒子加倍，保存N/2N对照。"
+      },
+      "finding": {
+        "en": "Sampling uncertainty measured: all-hour ground L1 = 80.09%; convergence not demonstrated.",
+        "zh": "量出了抽样不确定度：地表全小时L1为80.09%；未证明收敛。"
+      },
+      "verdict": "tested",
+      "missing_test": {
+        "en": "Independent complete-run ensembles and same-protocol error reduction.",
+        "zh": "补独立完整运行集合及同协议误差降低。"
+      },
+      "observations": [
+        {
+          "name": {
+            "en": "All-hour ground L1",
+            "zh": "地表全小时L1"
+          },
+          "before": null,
+          "after": 80.092887,
+          "unit": "%",
+          "comparable": false
+        }
+      ],
+      "field_difference": {
+        "rmse": 2.2960004953015596,
+        "unit": "µg/m³",
+        "scope": "3 matched hourly means",
+        "same_output_support": true,
+        "is_accuracy_gain": false
+      },
+      "evidence": [
+        {
+          "path": "evidence/review/04_to_05_completed_private_review.json",
+          "label": "04 to 05 completed private review.json",
+          "sha256": "ca22e1c8180e613d4f285ea9c025e5b952aac4ab33381cda5ca0d89dab226c08"
+        }
+      ]
+    },
+    {
+      "before": "05",
+      "after": "06",
+      "target": [
+        "weather",
+        "continuity"
+      ],
+      "change": {
+        "en": "Coarse meteorological driver → actual local WRF dynamics, about 3 km / 50 levels.",
+        "zh": "粗气象驱动→真实本地WRF动力积分，约3km/50层。"
+      },
+      "finding": {
+        "en": "Dynamic terrain-shaped weather added; the provisional run covered 86 h, not 360 h.",
+        "zh": "补上地形相关动态风场；暂行版本完成86h，并非360h。"
+      },
+      "verdict": "tradeoff",
+      "missing_test": {
+        "en": "Matched weather-reference errors and full-duration completion.",
+        "zh": "补同条件气象参考误差及全期完成度。"
+      },
+      "observations": [
+        {
+          "name": {
+            "en": "Retained reporting duration",
+            "zh": "留存报告时长"
+          },
+          "before": 360,
+          "after": 86,
+          "unit": "h",
+          "comparable": false
+        }
+      ],
+      "field_difference": {
+        "rmse": 3.840050569156051,
+        "unit": "µg/m³",
+        "scope": "3 matched hourly means",
+        "same_output_support": true,
+        "is_accuracy_gain": false
+      },
+      "evidence": [
+        {
+          "path": "evidence/review/07_matched72h_private_comparison.json",
+          "label": "07 matched72h private comparison.json",
+          "sha256": "02f19e25577fd15dde1b4218e4b70d425673b9a50a5305f8dda832f6b75e38ef"
+        }
+      ]
+    },
+    {
+      "before": "06",
+      "after": "07",
+      "target": [
+        "weather"
+      ],
+      "change": {
+        "en": "Consolidate 9/3 km Thompson / Noah-MP / YSU weather.",
+        "zh": "整合9/3km、Thompson/Noah-MP/YSU气象配置。"
+      },
+      "finding": {
+        "en": "The target configuration has 72 h checks; a physics-scheme change alone does not prove better weather.",
+        "zh": "目标配置已有72h检查；换物理方案本身不证明气象更准确。"
+      },
+      "verdict": "tested",
+      "missing_test": {
+        "en": "Same-window, same-reference wind/thermodynamic/rain errors.",
+        "zh": "补同窗口、同参考的风/热力/降水误差。"
+      },
+      "observations": [
+        {
+          "name": {
+            "en": "Retained reporting duration",
+            "zh": "留存报告时长"
+          },
+          "before": 86,
+          "after": 72,
+          "unit": "h",
+          "comparable": false
+        }
+      ],
+      "field_difference": {
+        "rmse": 2.236806241807958,
+        "unit": "µg/m³",
+        "scope": "3 matched hourly means",
+        "same_output_support": true,
+        "is_accuracy_gain": false
+      },
+      "evidence": [
+        {
+          "path": "evidence/review/07_matched72h_private_comparison.json",
+          "label": "07 matched72h private comparison.json",
+          "sha256": "02f19e25577fd15dde1b4218e4b70d425673b9a50a5305f8dda832f6b75e38ef"
+        }
+      ]
+    },
+    {
+      "before": "07",
+      "after": "08",
+      "target": [
+        "handoff"
+      ],
+      "change": {
+        "en": "Native FLEX transport and finite-travel plume residence replace immediate handoff.",
+        "zh": "采用原生FLEX输运，补有限时间传播与近源驻留。"
+      },
+      "finding": {
+        "en": "Coupling corrected; the first 3 h test still exposed geometry and sampling problems.",
+        "zh": "修正了耦合；首个3h短测仍暴露几何与抽样问题。"
+      },
+      "verdict": "implemented",
+      "missing_test": {
+        "en": "Finite-travel benchmark, one-time mass transfer and a common geometry.",
+        "zh": "补有限传播基准、唯一质量交接及共同几何。"
+      },
+      "observations": [
+        {
+          "name": {
+            "en": "Ground / 3D particle-pair L1",
+            "zh": "地表/三维粒子对L1"
+          },
+          "before": null,
+          "after": [
+            73.40867597696152,
+            47.398085506829695
+          ],
+          "unit": "%",
+          "comparable": false
+        }
+      ],
+      "field_difference": {
+        "rmse": 1.3833147929509408,
+        "unit": "µg/m³",
+        "scope": "3 matched hourly means",
+        "same_output_support": true,
+        "is_accuracy_gain": false
+      },
+      "evidence": [
+        {
+          "path": "evidence/review/08_combined3h_private_review.json",
+          "label": "08 combined3h private review.json",
+          "sha256": "47474b0a93b44248f80d4abcd29fe9c0075e36449b13d484147db19bce509829"
+        }
+      ]
+    },
+    {
+      "before": "08",
+      "after": "09",
+      "target": [
+        "sampling",
+        "handoff"
+      ],
+      "change": {
+        "en": "Authoritative native geometry and mass-aware weighted particle sampling.",
+        "zh": "统一原生权威几何，采用质量感知的加权粒子采样。"
+      },
+      "finding": {
+        "en": "3 h ground/3D sampling sensitivity is lower in the joint correction: 73.41/47.40% → 14.86/9.37%.",
+        "zh": "联合修正后3h地表/三维抽样敏感性较小：73.41/47.40%→14.86/9.37%。"
+      },
+      "verdict": "measured_joint",
+      "missing_test": {
+        "en": "Geometry, particle count and allocation changed together; separate attribution and independent-run CIs remain open.",
+        "zh": "几何、粒子数和分配同时改变；各因素归因与独立运行置信区间仍待补。"
+      },
+      "observations": [
+        {
+          "name": {
+            "en": "Maximum-hour ground / 3D particle-pair L1",
+            "zh": "最大小时地表/三维粒子对L1"
+          },
+          "before": [
+            73.40867597696152,
+            47.398085506829695
+          ],
+          "after": [
+            14.857121606142854,
+            9.371106635425592
+          ],
+          "unit": "%",
+          "comparable": false
+        }
+      ],
+      "field_difference": {
+        "rmse": 0.21513226231546698,
+        "unit": "µg/m³",
+        "scope": "3 matched hourly means",
+        "same_output_support": true,
+        "is_accuracy_gain": false
+      },
+      "evidence": [
+        {
+          "path": "evidence/review/09_weighted_pair_private_review.json",
+          "label": "09 weighted pair private review.json",
+          "sha256": "cc7032909f831f93badec38f46cd180c84cf0b595690b149923b325a80047db3"
+        }
+      ]
+    },
+    {
+      "before": "09",
+      "after": "Final",
+      "target": [
+        "continuity"
+      ],
+      "change": {
+        "en": "Selected 3 h method → 360 continuous reporting hours.",
+        "zh": "选定3h方法→360h连续报告结果。"
+      },
+      "finding": {
+        "en": "Duration and continuity delivered; inherited short-test sensitivities are not new 360 h convergence tests.",
+        "zh": "补齐时长与连续性；沿用短测敏感性不等于新做360h收敛验证。"
+      },
+      "verdict": "duration",
+      "missing_test": {
+        "en": "Full-period accuracy or convergence needs its own applicable evidence.",
+        "zh": "全期精度或收敛需相应独立证据。"
+      },
+      "observations": [
+        {
+          "name": {
+            "en": "Actual reporting duration",
+            "zh": "实际报告时长"
+          },
+          "before": 3,
+          "after": 360,
+          "unit": "h",
+          "comparable": false
+        }
+      ],
+      "field_difference": {
+        "rmse": null,
+        "unit": "µg/m³",
+        "scope": "360 reporting hours after 10 adjustment hours",
+        "same_output_support": false,
+        "is_accuracy_gain": false
+      },
+      "evidence": [
+        {
+          "path": "evidence/delivery_status.json",
+          "label": "delivery status.json",
+          "sha256": "23c6756125d0ec47501dca11384f22dacc3ba482cc378af2f8d37ecf3cda08fb"
+        }
+      ]
+    },
+    {
+      "before": "Final",
+      "after": "Check",
+      "target": [
+        "refinement"
+      ],
+      "change": {
+        "en": "Add actual grid and time-step refinements after delivery.",
+        "zh": "交付后补做真实网格与时间步长加密对照。"
+      },
+      "finding": {
+        "en": "Grid trend observed; residual L1 and two noncontracting wind quantities prevent a full-convergence claim.",
+        "zh": "观察到网格趋势；残余L1及两项风量不收缩，完整收敛仍未确立。"
+      },
+      "verdict": "tested",
+      "missing_test": {
+        "en": "Vertical-grid, representative-window and sampling-noise-separated refinement checks.",
+        "zh": "补垂直网格、代表性窗口及区分抽样噪声的加密检查。"
+      },
+      "observations": [],
+      "field_difference": {
+        "rmse": null,
+        "unit": "µg/m³",
+        "scope": "Post-release3h numerical assessment",
+        "same_output_support": false,
+        "is_accuracy_gain": false
+      },
+      "evidence": [
+        {
+          "label": "Actual grid-refinement assessment",
+          "path": "convergence/data/regional_grid_results.json"
+        },
+        {
+          "label": "Actual time-step assessment",
+          "path": "convergence/data/transport_time_results.json"
+        }
+      ]
+    }
+  ],
+  "future_correction_prompt": {
+    "en": "For each correction: name the physical defect and target metric first; freeze the reference, tolerance, support and inputs; rerun a matched representative 3 h window with only the target change; report before/after values, uncertainty and regressions. If the target has not improved, revise the implementation before a long run. If the numerical inputs/operator are unchanged, state that explicitly.",
+    "zh": "每条修正先说明物理缺陷与目标指标；冻结参考、容差、统计范围及输入；只改目标项，重算同条件的代表性3小时短窗；给出前后值、不确定度及副作用。目标未改善，先修实现再长算；数值输入或算子未变时明确说明。"
+  },
+  "gain_rule": {
+    "en": "A numerical gain requires a smaller matched-reference error beyond the predeclared practical tolerance and applicable uncertainty, without a new hard-gate failure. A required mechanism can be corrected without proving predictive accuracy. Field RMSE between versions is a change measure, not an accuracy gain.",
+    "zh": "数值收益要求同参考误差的降低超过事先设定的实用容差及相应不确定度，且不新增有效性门失败。必需机制可以被修正，但不据此声称预测更准。版本间场RMSE只是变化量，不是精度收益。"
+  },
+  "unchanged_step_rule": {
+    "en": "No operator/input change → no numerical gain. An untested change → a missing evaluation. A tested correction that fails its target → report the failed correction and revise it; never redesign the score to ensure a gain.",
+    "zh": "算子/输入未变→不计数值收益；改动未测→待验证；实测未达目标→如实记录失败并修实现，不为了涨分反向修改评分。"
+  }
+}

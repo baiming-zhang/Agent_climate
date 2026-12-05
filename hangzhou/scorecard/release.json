@@ -1,7 +1,7 @@
 {
-  "release": "hangzhou-completion-and-quality-standard-v10",
+  "release": "hangzhou-prompt-effects-v11",
   "snapshot": "2026-11-29",
-  "updated_UTC": "2026-12-02T00:44:01.467019+00:00",
+  "updated_UTC": "2026-12-05T10:03:01.608956+00:00",
   "versions": 12,
   "actual_metric_records": 177,
   "matched_field_pairs": 9,
@@ -35,5 +35,7 @@
   "full_numerical_convergence_established": false,
   "quality_standard": "hangzhou-numerical-quality-v1",
   "quality_total": null,
-  "completion_total_unchanged": true
+  "completion_total_unchanged": true,
+  "prompt_effect_policy": "hangzhou-prompt-effect-v1",
+  "original_completion_and_quality_scores_unchanged": true
 }
